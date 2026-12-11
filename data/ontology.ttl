@@ -1,0 +1,30 @@
+@prefix pt:   <https://precepts-trainer.local/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Domain ontology for the Precepts Trainer. The Rust domain layer
+# (src/domain) implements these classes one-to-one.
+
+pt:Canon a owl:Class ; rdfs:comment "Old Testament, New Testament or Apocrypha." .
+pt:Book a owl:Class ; rdfs:comment "A book of scripture, with spoken aliases for voice answers." .
+pt:inCanon a owl:ObjectProperty ; rdfs:domain pt:Book ; rdfs:range pt:Canon .
+pt:alias a owl:DatatypeProperty ; rdfs:domain pt:Book ; rdfs:range xsd:string .
+
+pt:Precept a owl:Class ; rdfs:comment "A doctrinal point (e.g. BAPTISM) proven by scriptures." .
+pt:ScriptureReference a owl:Class ; rdfs:comment "Book + chapter/verse locator + key phrase." .
+pt:provenBy a owl:ObjectProperty ; rdfs:domain pt:Precept ; rdfs:range pt:ScriptureReference .
+pt:inBook a owl:ObjectProperty ; rdfs:domain pt:ScriptureReference ; rdfs:range pt:Book .
+pt:locator a owl:DatatypeProperty ; rdfs:domain pt:ScriptureReference ; rdfs:range xsd:string .
+pt:keyPhrase a owl:DatatypeProperty ; rdfs:domain pt:ScriptureReference ; rdfs:range xsd:string .
+
+pt:Card a owl:Class ; rdfs:comment "One memory item to be reviewed." .
+pt:PhraseToReferenceCard rdfs:subClassOf pt:Card ; rdfs:comment "Hear the key phrase, say the reference." .
+pt:ReferenceToPhraseCard rdfs:subClassOf pt:Card ; rdfs:comment "Hear the reference, say the key phrase." .
+pt:PreceptRecallCard rdfs:subClassOf pt:Card ; rdfs:comment "Hear the precept, recite all its scriptures." .
+pt:tests a owl:ObjectProperty ; rdfs:domain pt:Card .
+
+pt:Schedule a owl:Class ; rdfs:comment "SM-2 state: ease, interval (capped at 7 days), reps, lapses, due time." .
+pt:Review a owl:Class ; rdfs:comment "One spoken answer: transcript, score 0-1, grade, time taken." .
+pt:Grade a owl:Class ; owl:oneOf ( pt:Again pt:Hard pt:Good pt:Easy ) .
+pt:StudyPlan a owl:Class ; rdfs:comment "28 days: precepts introduced over days 1-21 by scripture count; week 4 consolidation; 30 min/day." .
