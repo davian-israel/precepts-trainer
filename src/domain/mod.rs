@@ -4,6 +4,7 @@
 
 pub mod assessment;
 pub mod card;
+pub mod deck;
 pub mod ontology;
 pub mod plan;
 pub mod precept;

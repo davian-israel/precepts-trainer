@@ -8,15 +8,13 @@ mod infrastructure;
 mod web;
 
 use application::study::StudyService;
-use domain::precept::Corpus;
+use domain::deck::Catalog;
 use infrastructure::sqlite::Repo;
 use std::sync::Arc;
 
 #[tokio::main]
 async fn main() {
-    let corpus: &'static Corpus = Box::leak(Box::new(
-        Corpus::from_json(include_str!("../data/precepts.json")).expect("precepts.json is valid"),
-    ));
+    let catalog: &'static Catalog = Box::leak(Box::new(Catalog::load().expect("study sets load")));
     let db_path = std::env::var("DATABASE_PATH").unwrap_or_else(|_| "precepts.db".into());
     if let Some(dir) = std::path::Path::new(&db_path).parent() {
         if !dir.as_os_str().is_empty() {
@@ -24,16 +22,15 @@ async fn main() {
         }
     }
     let repo = Repo::open(&db_path).expect("open database");
-    let study = Arc::new(StudyService::new(corpus, repo).expect("seed cards"));
+    let study = Arc::new(StudyService::new(catalog, repo).expect("seed cards"));
     let pass_hash = std::env::var("APP_PASSCODE").ok().filter(|s| !s.is_empty()).map(|p| web::passcode_hash(&p));
 
     let port = std::env::var("PORT").unwrap_or_else(|_| "8080".into());
     let addr = format!("0.0.0.0:{port}");
     let listener = tokio::net::TcpListener::bind(&addr).await.expect("bind");
     println!(
-        "Precepts Trainer on http://localhost:{port}  ({} precepts, {} scriptures, db {db_path}{})",
-        corpus.precepts.len(),
-        corpus.total_references(),
+        "Precepts Trainer on http://localhost:{port}  ({}; db {db_path}{})",
+        catalog.decks.iter().map(|d| format!("{}: {} precepts, {} scriptures", d.name, d.corpus.precepts.len(), d.corpus.total_references())).collect::<Vec<_>>().join(" | "),
         if pass_hash.is_some() { ", passcode on" } else { "" }
     );
     axum::serve(listener, web::router(web::AppState { study, pass_hash }))

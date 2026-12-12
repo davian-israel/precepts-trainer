@@ -1,6 +1,13 @@
 # Precepts Trainer
 
-Voice-driven spaced repetition for the **Basic Camp Precepts v2.0**: 49 precepts, 298 scriptures, learned in 4 weeks at 30 minutes a day. Works on phone and computer in the browser, and can be installed to the home screen.
+Voice-driven spaced repetition with two study sets, each learned in 4 weeks at 30 minutes a day:
+
+| Study set | Content | Questions asked |
+|---|---|---|
+| **Basic Camp Precepts v2.0** | 49 topics, 298 scriptures with key phrases | phrase → reference, reference → phrase, recite the whole topic |
+| **68 Precepts** | 67 questions (the source skips #66), 128 scriptures | question → all its scriptures, scriptures → which question |
+
+Choose a set under **Study sets** (or say "basic camp" / "68 precepts"). Each set keeps its own progress and its own 28-day plan; the 30-minute daily target counts across both. Works on phone and computer in the browser, and can be installed to the home screen.
 
 Built with **Rust** (axum, maud, SQLite) and **htmx 4.0.2** (self-hosted in `static/`).
 
@@ -30,6 +37,20 @@ Built with **Rust** (axum, maud, SQLite) and **htmx 4.0.2** (self-hosted in `sta
 - **Days 1–21:** precepts are unlocked in order. The pace is set by the number of scriptures (about 14 a day), so the heavy precepts get more room.
 - **Days 22–28:** no new material, just reviews, weak-spot practice and exam drills.
 - **Scheduling:** SM-2, with intervals capped at 7 days so every card comes back at least once a week until the end of the plan. A miss brings the card back after 8 minutes.
+
+## Hands-free voice control
+
+Tap **Voice control** once when you open the app. Browsers require one tap before a page may speak or use the microphone. After that, everything works by voice: the app reads each screen and listens. Pages change in place without reloading, so the microphone stays on.
+
+| Where | Say |
+|---|---|
+| Anywhere | “home” · “study sets” · “basic camp” · “68 precepts” · “list” · “settings” · “start” · “practice” · “exam” · “status” · “help” · “pause” / “resume” · “faster” / “slower” · “voice off” |
+| Answering | the answer itself (it's checked when you stop talking) · “repeat” · “hint” · “skip” / “I don't know” · “done” |
+| After an answer | “good” / “next” (accept the suggested grade) · “again” · “hard” · “easy” · “repeat” (silence accepts the suggestion) |
+| Learning | “learn it now” · “listen” · “stop” · “quiz me” · “next precept” |
+| List page | “number 12” |
+
+If nothing is said for three prompts in a row, it pauses itself. Say "resume" to carry on. Shortcut on a computer: `V` turns voice control on or off.
 
 ## Run locally
 
@@ -70,9 +91,10 @@ Speech recognition is done by the browser (on Chrome it goes through Google's se
 ## Code layout (domain-driven)
 
 ```
-data/precepts.json      the syllabus, parsed from the PDF
+data/precepts.json      Basic Camp Precepts, parsed from the PDF
+data/precepts68.json    68 Precepts, parsed from the PDF (abbreviations expanded)
 data/ontology.ttl       domain ontology (Canon, Book, Precept, ScriptureReference, Card, Schedule, Review, StudyPlan)
-src/domain/             pure logic: ontology.rs (books and spoken aliases), precept.rs, card.rs (SM-2),
+src/domain/             pure logic: deck.rs (study sets), ontology.rs (books and spoken aliases), precept.rs, card.rs (SM-2),
                         plan.rs (28-day plan), assessment.rs (marks spoken answers)
 src/application/        study.rs: next card, assess, grade, learn, dashboard
 src/infrastructure/     sqlite.rs: schedules, unlocks, reviews, study time
@@ -82,7 +104,13 @@ static/app.js           speech synthesis + recognition, hands-free loop, timers
 
 `cargo test` covers the voice marking, the scheduler and the plan.
 
-## Notes on the source PDF
+## Notes on the 68 Precepts PDF
+
+- There is no #66 in the source, so the set has 67 entries.
+- #46 ("I can eat pork! …") lists only the objector's verses and no answer scriptures. It appears in the list but isn't quizzed.
+- "Estais 32:24" (#35) is read as **Ecclesiasticus 32:24** (about believing the Lord). "Es 43:1" (#51) is read as **Isaiah 43:1**. Both are noted on their entries.
+
+## Notes on the Basic Camp PDF
 
 - The document holds **49 precepts with 298 scriptures**.
 - STUDY is headed (6) but lists 7 scriptures. OUR NAMES CHANGED has a note line ("Our ancestors the Israelites"), which is shown as a note.

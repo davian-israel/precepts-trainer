@@ -1,11 +1,12 @@
-//! Study use-cases: what to do next, reviewing an answer, grading it,
-//! learning a new precept, and summarising progress against the 4-week plan.
+//! Study use-cases: choosing a study set, what to do next, reviewing an
+//! answer, grading it, learning a new precept, and summarising progress
+//! against each deck's 4-week plan.
 
 use crate::domain::assessment::{assess_phrase, assess_recall, assess_reference, Assessment};
 use crate::domain::card::{cards_for, question, CardId, CardKind, Grade, Question, Schedule};
+use crate::domain::deck::{Catalog, Deck};
 use crate::domain::plan::{Phase, StudyPlan, DAILY_MINUTES, PLAN_DAYS};
-use crate::domain::precept::Corpus;
-use crate::infrastructure::sqlite::{PreceptProgress, Repo};
+use crate::infrastructure::sqlite::{DeckSummary, PreceptProgress, Repo};
 use chrono::{Local, NaiveDate};
 use std::sync::Mutex;
 
@@ -44,6 +45,7 @@ pub enum NextStep {
 
 #[allow(dead_code)]
 pub struct Dashboard {
+    pub deck: &'static Deck,
     pub plan: StudyPlan,
     pub today: NaiveDate,
     pub day: i64,
@@ -56,14 +58,14 @@ pub struct Dashboard {
     pub reviews_today: i64,
     pub avg_today: f64,
     pub streak: i64,
-    pub refs_total: usize,
     pub cards_mastered: u32,
     pub cards_total: u32,
     pub learned: usize,
+    pub quizzable: usize,
 }
 
 pub struct StudyService {
-    pub corpus: &'static Corpus,
+    pub catalog: &'static Catalog,
     repo: Mutex<Repo>,
 }
 
@@ -73,9 +75,11 @@ fn e(err: rusqlite::Error) -> String {
 }
 
 impl StudyService {
-    pub fn new(corpus: &'static Corpus, repo: Repo) -> Res<StudyService> {
-        repo.seed_cards(&cards_for(corpus)).map_err(e)?;
-        Ok(StudyService { corpus, repo: Mutex::new(repo) })
+    pub fn new(catalog: &'static Catalog, repo: Repo) -> Res<StudyService> {
+        for d in &catalog.decks {
+            repo.seed_cards(&cards_for(d)).map_err(e)?;
+        }
+        Ok(StudyService { catalog, repo: Mutex::new(repo) })
     }
 
     fn repo(&self) -> std::sync::MutexGuard<'_, Repo> {
@@ -92,60 +96,85 @@ impl StudyService {
         Self::today().format("%Y-%m-%d").to_string()
     }
 
-    pub fn plan(&self) -> Res<StudyPlan> {
+    // ---------- study sets ----------
+
+    pub fn current_deck(&self) -> &'static Deck {
+        let id = self.repo().setting("current_deck").ok().flatten();
+        id.and_then(|i| self.catalog.get(&i)).unwrap_or_else(|| self.catalog.default_deck())
+    }
+
+    pub fn select_deck(&self, id: &str) -> Res<Option<&'static Deck>> {
+        let Some(d) = self.catalog.get(id) else { return Ok(None) };
+        self.repo().set_setting("current_deck", d.id).map_err(e)?;
+        Ok(Some(d))
+    }
+
+    pub fn summary(&self, deck: &Deck) -> Res<DeckSummary> {
+        self.repo().summary(deck.id).map_err(e)
+    }
+
+    /// The deck's plan; starts today the first time the deck is studied.
+    pub fn plan(&self, deck: &Deck) -> Res<StudyPlan> {
         let repo = self.repo();
-        let start = match repo.plan_start().map_err(e)? {
+        let start = match repo.plan_start(deck.id).map_err(e)? {
             Some(d) => d,
             None => {
                 let d = Self::today();
-                repo.set_setting("plan_start", &d.format("%Y-%m-%d").to_string()).map_err(e)?;
+                repo.set_setting(&format!("plan_start:{}", deck.id), &d.format("%Y-%m-%d").to_string()).map_err(e)?;
                 d
             }
         };
         Ok(StudyPlan { start })
     }
 
+    pub fn plan_started(&self, deck: &Deck) -> Res<Option<NaiveDate>> {
+        self.repo().plan_start(deck.id).map_err(e)
+    }
+
     /// Unlock the precepts the plan says should be open by today.
-    pub fn sync_unlocks(&self) -> Res<()> {
-        let plan = self.plan()?;
-        let sizes: Vec<usize> = self.corpus.precepts.iter().map(|p| p.references.len()).collect();
+    pub fn sync_unlocks(&self, deck: &Deck) -> Res<()> {
+        let plan = self.plan(deck)?;
+        let sizes: Vec<usize> = deck.corpus.precepts.iter().map(|p| p.references.len()).collect();
         let n = plan.precepts_due(Self::today(), &sizes);
         let repo = self.repo();
-        for i in 0..n {
-            repo.unlock(i, Self::now()).map_err(e)?;
+        for (i, p) in deck.corpus.precepts.iter().enumerate().take(n) {
+            if !p.references.is_empty() {
+                repo.unlock(deck.id, i, Self::now()).map_err(e)?;
+            }
         }
         Ok(())
     }
 
-    pub fn unlock_next_early(&self) -> Res<Option<usize>> {
+    pub fn unlock_next_early(&self, deck: &Deck) -> Res<Option<usize>> {
         let repo = self.repo();
-        let open: Vec<usize> = repo.unlocked().map_err(e)?.into_iter().map(|u| u.0).collect();
-        let next = (0..self.corpus.precepts.len()).find(|i| !open.contains(i));
+        let open: Vec<usize> = repo.unlocked(deck.id).map_err(e)?.into_iter().map(|u| u.0).collect();
+        let next = deck.corpus.precepts.iter().position(|p| !p.references.is_empty() && !open.contains(&p.idx));
         if let Some(i) = next {
-            repo.unlock(i, Self::now()).map_err(e)?;
+            repo.unlock(deck.id, i, Self::now()).map_err(e)?;
         }
         Ok(next)
     }
 
-    fn to_learn(&self) -> Res<Vec<usize>> {
-        Ok(self.repo().unlocked().map_err(e)?.into_iter().filter(|u| !u.1).map(|u| u.0).collect())
+    fn to_learn(&self, deck: &Deck) -> Res<Vec<usize>> {
+        Ok(self.repo().unlocked(deck.id).map_err(e)?.into_iter().filter(|u| !u.1).map(|u| u.0).collect())
     }
 
-    pub fn next(&self, mode: Mode, exclude: Option<&str>) -> Res<NextStep> {
-        self.sync_unlocks()?;
+    pub fn next(&self, deck: &Deck, mode: Mode, exclude: Option<&str>) -> Res<NextStep> {
+        self.sync_unlocks(deck)?;
         match mode {
             Mode::Review => {
-                if let Some((id, _)) = self.repo().next_due(Self::now(), exclude).map_err(e)? {
+                if let Some((id, _)) = self.repo().next_due(deck.id, Self::now(), exclude).map_err(e)? {
                     return Ok(NextStep::Ask(id));
                 }
-                if let Some(p) = self.to_learn()?.first() {
+                if let Some(p) = self.to_learn(deck)?.first() {
                     return Ok(NextStep::Learn(*p));
                 }
-                let open = self.repo().unlocked().map_err(e)?.len();
-                Ok(NextStep::Done { more_to_unlock: open < self.corpus.precepts.len() })
+                let open = self.repo().unlocked(deck.id).map_err(e)?.len();
+                let quizzable = deck.corpus.precepts.iter().filter(|p| !p.references.is_empty()).count();
+                Ok(NextStep::Done { more_to_unlock: open < quizzable })
             }
             Mode::Practice | Mode::Exam => {
-                let cands = self.repo().practice_candidates(mode == Mode::Exam, 8).map_err(e)?;
+                let cands = self.repo().practice_candidates(deck.id, mode == Mode::Exam, 8).map_err(e)?;
                 let pick = cands.iter().find(|c| Some(c.encode().as_str()) != exclude).or(cands.first());
                 Ok(match pick {
                     Some(c) => NextStep::Ask(*c),
@@ -155,8 +184,12 @@ impl StudyService {
         }
     }
 
+    pub fn deck_of(&self, id: &CardId) -> Option<&'static Deck> {
+        self.catalog.get(id.deck)
+    }
+
     pub fn question(&self, id: CardId) -> Option<Question<'static>> {
-        question(self.corpus, id)
+        question(self.deck_of(&id)?, id)
     }
 
     pub fn assess(&self, id: CardId, transcript: &str) -> Option<Assessment> {
@@ -165,6 +198,7 @@ impl StudyService {
             CardKind::PhraseToReference => assess_reference(q.reference?, transcript),
             CardKind::ReferenceToPhrase => assess_phrase(q.reference?.key_phrase.as_deref()?, transcript),
             CardKind::PreceptRecall => assess_recall(&q.precept.references, transcript),
+            CardKind::PreceptFromReferences => assess_phrase(&q.precept.title, transcript),
         })
     }
 
@@ -186,9 +220,9 @@ impl StudyService {
         Ok(next)
     }
 
-    pub fn learn_done(&self, precept: usize, elapsed_ms: i64) -> Res<()> {
+    pub fn learn_done(&self, deck: &Deck, precept: usize, elapsed_ms: i64) -> Res<()> {
         let repo = self.repo();
-        repo.mark_learned(precept, Self::now()).map_err(e)?;
+        repo.mark_learned(deck.id, precept, Self::now()).map_err(e)?;
         repo.add_time(&Self::day_key(), elapsed_ms).map_err(e)?;
         Ok(())
     }
@@ -197,26 +231,26 @@ impl StudyService {
         Ok(self.repo().time_on(&Self::day_key()).map_err(e)? / 60_000)
     }
 
-    pub fn due_now(&self) -> Res<i64> {
-        self.repo().count_due(Self::now()).map_err(e)
+    pub fn due_now(&self, deck: &Deck) -> Res<i64> {
+        self.repo().count_due(deck.id, Self::now()).map_err(e)
     }
 
-    pub fn reset(&self) -> Res<()> {
-        self.repo().reset().map_err(e)
+    pub fn reset(&self, deck: &Deck) -> Res<()> {
+        self.repo().reset(deck.id).map_err(e)
     }
 
-    pub fn progress(&self) -> Res<Vec<PreceptProgress>> {
-        self.repo().progress().map_err(e)
+    pub fn progress(&self, deck: &Deck) -> Res<Vec<PreceptProgress>> {
+        self.repo().progress(deck.id).map_err(e)
     }
 
-    pub fn dashboard(&self) -> Res<Dashboard> {
-        self.sync_unlocks()?;
-        let plan = self.plan()?;
+    pub fn dashboard(&self, deck: &'static Deck) -> Res<Dashboard> {
+        self.sync_unlocks(deck)?;
+        let plan = self.plan(deck)?;
         let today = Self::today();
         let repo = self.repo();
         let day_key = Self::day_key();
-        let progress = repo.progress().map_err(e)?;
-        let (reviews_today, avg_today) = repo.reviews_on(&day_key).map_err(e)?;
+        let progress = repo.progress(deck.id).map_err(e)?;
+        let (reviews_today, avg_today) = repo.reviews_on(deck.id, &day_key).map_err(e)?;
         // streak: consecutive days (ending today or yesterday) with ≥ 5 minutes
         let days = repo.study_days().map_err(e)?;
         let mut streak = 0;
@@ -235,24 +269,25 @@ impl StudyService {
         let cards_total = progress.iter().map(|p| p.cards).sum();
         let cards_mastered = progress.iter().map(|p| p.mastered).sum();
         let learned = progress.iter().filter(|p| p.learned).count();
-        let to_learn = repo.unlocked().map_err(e)?.into_iter().filter(|u| !u.1).map(|u| u.0).collect();
+        let to_learn = repo.unlocked(deck.id).map_err(e)?.into_iter().filter(|u| !u.1).map(|u| u.0).collect();
         Ok(Dashboard {
+            deck,
             plan,
             today,
             day: (plan.day_index(today) + 1).min(PLAN_DAYS),
             week: plan.week(today),
             phase: plan.phase(today),
             minutes_today: repo.time_on(&day_key).map_err(e)? / 60_000,
-            due_now: repo.count_due(Self::now()).map_err(e)?,
+            due_now: repo.count_due(deck.id, Self::now()).map_err(e)?,
             to_learn,
             progress,
             reviews_today,
             avg_today,
             streak,
-            refs_total: self.corpus.total_references(),
             cards_mastered,
             cards_total,
             learned,
+            quizzable: deck.corpus.precepts.iter().filter(|p| !p.references.is_empty()).count(),
         })
     }
 }

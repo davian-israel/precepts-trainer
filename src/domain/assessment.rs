@@ -225,6 +225,11 @@ pub fn extract_references(text: &str) -> Vec<HeardReference> {
                 let mut numbers = Vec::new();
                 while j < toks.len() {
                     let t = &toks[j];
+                    // "… 4 4 and 1 Thessalonians": a number that starts the next book
+                    let starts_book = (2..=4).any(|len| j + len <= toks.len() && idx.contains_key(toks[j..j + len].join(" ").as_str()));
+                    if starts_book {
+                        break;
+                    }
                     if t.chars().all(|c| c.is_ascii_digit()) {
                         if let Ok(n) = t.parse() {
                             numbers.push(n);
@@ -409,6 +414,15 @@ pub fn assess_recall(targets: &[ScriptureReference], transcript: &str) -> Assess
 mod tests {
     use super::*;
     use crate::domain::precept::Corpus;
+
+    #[test]
+    fn question_deck_books_resolve() {
+        crate::domain::deck::Catalog::load().unwrap();
+        let c = Corpus::from_json(include_str!("../../data/precepts68.json")).unwrap();
+        let p = &c.precepts[36];
+        let a = assess_recall(&p.references, "Romans 12 2, first John 2 15, James 4 4 and first Thessalonians 5 22");
+        assert_eq!(a.score, 1.0);
+    }
 
     fn corpus() -> Corpus {
         Corpus::from_json(include_str!("../../data/precepts.json")).unwrap()

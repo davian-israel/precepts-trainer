@@ -59,6 +59,8 @@ impl ScriptureReference {
 #[allow(dead_code)]
 pub struct Precept {
     pub idx: usize,
+    /// Number as printed in the source (68 Precepts skips #66).
+    pub number: Option<u32>,
     pub title: String,
     pub expected_count: usize,
     pub note: Option<String>,
@@ -66,7 +68,22 @@ pub struct Precept {
 }
 
 impl Precept {
+    /// The precept as it should be spoken (no list number).
+    pub fn spoken_title(&self) -> String {
+        if self.title.chars().any(|c| c.is_lowercase()) {
+            self.title.clone()
+        } else {
+            self.title_case()
+        }
+    }
+
     pub fn title_case(&self) -> String {
+        if self.title.chars().any(|c| c.is_lowercase()) {
+            return match self.number {
+                Some(n) => format!("{n}. {}", self.title),
+                None => self.title.clone(),
+            };
+        }
         self.title
             .split_whitespace()
             .map(|w| {
@@ -101,6 +118,7 @@ struct RawPrecept {
     count: usize,
     refs: Vec<RawRef>,
     note: Option<String>,
+    number: Option<u32>,
 }
 
 impl Corpus {
@@ -114,7 +132,7 @@ impl Corpus {
                 let locator = Locator::parse(&r.cv).ok_or_else(|| format!("bad locator {} {}", r.book, r.cv))?;
                 references.push(ScriptureReference { book, written_book: r.book, locator, key_phrase: r.phrase });
             }
-            precepts.push(Precept { idx, title: p.title, expected_count: p.count, note: p.note, references });
+            precepts.push(Precept { idx, number: p.number, title: p.title, expected_count: p.count, note: p.note, references });
         }
         Ok(Corpus { precepts })
     }

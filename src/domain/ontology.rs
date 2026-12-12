@@ -86,6 +86,7 @@ pub static BOOKS: &[Book] = &[
     Book { id: "ephesians", name: "Ephesians", canon: NewTestament, aliases: &["ephesians", "ephesian"] },
     Book { id: "colossians", name: "Colossians", canon: NewTestament, aliases: &["colossians", "colossian"] },
     Book { id: "2-thessalonians", name: "2 Thessalonians", canon: NewTestament, aliases: &["2 thessalonians", "2 thessalonian"] },
+    Book { id: "1-thessalonians", name: "1 Thessalonians", canon: NewTestament, aliases: &["1 thessalonians", "1 thessalonian"] },
     Book { id: "1-timothy", name: "1 Timothy", canon: NewTestament, aliases: &["1 timothy"] },
     Book { id: "2-timothy", name: "2 Timothy", canon: NewTestament, aliases: &["2 timothy"] },
     Book { id: "titus", name: "Titus", canon: NewTestament, aliases: &["titus", "tightest"] },

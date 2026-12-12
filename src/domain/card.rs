@@ -1,7 +1,8 @@
 //! Flashcards and their spaced-repetition schedule (SM-2, tuned for a
 //! 28-day goal: intervals are capped so every card is seen at least weekly).
 
-use super::precept::{Corpus, Precept, ScriptureReference};
+use super::deck::{Deck, PreceptForm};
+use super::precept::{Precept, ScriptureReference};
 
 pub const MAX_INTERVAL_DAYS: f64 = 7.0;
 pub const RELEARN_SECS: i64 = 8 * 60;
@@ -13,8 +14,10 @@ pub enum CardKind {
     PhraseToReference,
     /// Hear the reference, say the key phrase.
     ReferenceToPhrase,
-    /// Hear the precept, recite all of its scriptures.
+    /// Hear the precept (or question), recite all of its scriptures.
     PreceptRecall,
+    /// Hear the scriptures, say which precept / question they answer.
+    PreceptFromReferences,
 }
 
 impl CardKind {
@@ -23,6 +26,7 @@ impl CardKind {
             CardKind::PhraseToReference => "p2r",
             CardKind::ReferenceToPhrase => "r2p",
             CardKind::PreceptRecall => "rec",
+            CardKind::PreceptFromReferences => "q4r",
         }
     }
     pub fn from_code(s: &str) -> Option<CardKind> {
@@ -30,14 +34,19 @@ impl CardKind {
             "p2r" => CardKind::PhraseToReference,
             "r2p" => CardKind::ReferenceToPhrase,
             "rec" => CardKind::PreceptRecall,
+            "q4r" => CardKind::PreceptFromReferences,
             _ => return None,
         })
     }
 }
 
-/// Identity of a card: kind + precept + (reference index).
+/// Deck ids known to the card codec (kept in step with `deck::Catalog`).
+pub const DECK_IDS: &[&str] = &["basic-camp", "q68"];
+
+/// Identity of a card: deck + kind + precept + (reference index).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct CardId {
+    pub deck: &'static str,
     pub kind: CardKind,
     pub precept: usize,
     pub reference: usize,
@@ -45,33 +54,42 @@ pub struct CardId {
 
 impl CardId {
     pub fn encode(&self) -> String {
-        format!("{}:{}:{}", self.kind.code(), self.precept, self.reference)
+        format!("{}/{}:{}:{}", self.deck, self.kind.code(), self.precept, self.reference)
     }
     pub fn decode(s: &str) -> Option<CardId> {
-        let mut it = s.split(':');
+        let (deck, rest) = s.split_once('/')?;
+        let deck = *DECK_IDS.iter().find(|d| **d == deck)?;
+        let mut it = rest.split(':');
         let kind = CardKind::from_code(it.next()?)?;
         let precept = it.next()?.parse().ok()?;
         let reference = it.next()?.parse().ok()?;
-        Some(CardId { kind, precept, reference })
+        Some(CardId { deck, kind, precept, reference })
     }
 }
 
-/// Every card the syllabus produces.
-pub fn cards_for(corpus: &Corpus) -> Vec<CardId> {
+/// Every card a deck produces.
+pub fn cards_for(deck: &Deck) -> Vec<CardId> {
     let mut out = Vec::new();
-    for p in &corpus.precepts {
+    let id = deck.id;
+    for p in &deck.corpus.precepts {
+        if p.references.is_empty() {
+            continue; // nothing to quiz (e.g. 68 Precepts #46)
+        }
         for (ri, r) in p.references.iter().enumerate() {
             if r.key_phrase.is_some() {
-                out.push(CardId { kind: CardKind::PhraseToReference, precept: p.idx, reference: ri });
-                out.push(CardId { kind: CardKind::ReferenceToPhrase, precept: p.idx, reference: ri });
+                out.push(CardId { deck: id, kind: CardKind::PhraseToReference, precept: p.idx, reference: ri });
+                out.push(CardId { deck: id, kind: CardKind::ReferenceToPhrase, precept: p.idx, reference: ri });
             }
         }
-        out.push(CardId { kind: CardKind::PreceptRecall, precept: p.idx, reference: 0 });
+        out.push(CardId { deck: id, kind: CardKind::PreceptRecall, precept: p.idx, reference: 0 });
+        if deck.form == PreceptForm::Question {
+            out.push(CardId { deck: id, kind: CardKind::PreceptFromReferences, precept: p.idx, reference: 0 });
+        }
     }
     out
 }
 
-/// What a card asks, resolved against the corpus.
+/// What a card asks, resolved against its deck.
 pub struct Question<'a> {
     pub id: CardId,
     pub precept: &'a Precept,
@@ -82,9 +100,14 @@ pub struct Question<'a> {
     pub answer: String,
 }
 
-pub fn question<'a>(corpus: &'a Corpus, id: CardId) -> Option<Question<'a>> {
-    let p = corpus.precepts.get(id.precept)?;
-    let topic = p.title_case();
+fn plural(n: usize) -> &'static str {
+    if n == 1 { "" } else { "s" }
+}
+
+pub fn question<'a>(deck: &'a Deck, id: CardId) -> Option<Question<'a>> {
+    let p = deck.corpus.precepts.get(id.precept)?;
+    let topic = p.spoken_title();
+    let n = p.references.len();
     Some(match id.kind {
         CardKind::PhraseToReference => {
             let r = p.references.get(id.reference)?;
@@ -115,14 +138,42 @@ pub fn question<'a>(corpus: &'a Corpus, id: CardId) -> Option<Question<'a>> {
         }
         CardKind::PreceptRecall => {
             let books: Vec<&str> = p.references.iter().map(|r| r.written_book.as_str()).collect();
+            let (prompt, spoken) = match deck.form {
+                PreceptForm::Topic => (
+                    format!("Recite all {n} scripture{} for this precept.", plural(n)),
+                    format!("Recite all {n} scripture{} for {topic}.", plural(n)),
+                ),
+                PreceptForm::Question => (
+                    format!("{} — give the {n} scripture{}.", p.title, plural(n)),
+                    format!("{topic} Give the {n} scripture{}.", plural(n)),
+                ),
+            };
             Question {
                 id,
                 precept: p,
                 reference: None,
-                prompt: format!("Recite all {} scriptures for this precept.", p.references.len()),
-                spoken: format!("Recite all {} scriptures for {}.", p.references.len(), topic),
+                prompt,
+                spoken,
                 hint: format!("Books: {}", books.join(", ")),
                 answer: p.references.iter().map(|r| r.label()).collect::<Vec<_>>().join(" · "),
+            }
+        }
+        CardKind::PreceptFromReferences => {
+            let labels: Vec<String> = p.references.iter().map(|r| r.label()).collect();
+            let spoken_refs: Vec<String> = p.references.iter().map(|r| r.spoken()).collect();
+            let first: String = p.title.split_whitespace().take(2).collect::<Vec<_>>().join(" ");
+            let what = match deck.form {
+                PreceptForm::Question => "question",
+                PreceptForm::Topic => "precept",
+            };
+            Question {
+                id,
+                precept: p,
+                reference: None,
+                prompt: format!("Which {what} do {} answer?", labels.join(", ")),
+                spoken: format!("Which {what} do these answer: {}?", spoken_refs.join("; ")),
+                hint: format!("Starts with “{first} …”"),
+                answer: p.title.clone(),
             }
         }
     })
@@ -158,6 +209,7 @@ impl Grade {
     pub fn suggest(score: f64, elapsed_ms: i64, kind: CardKind) -> Grade {
         let quick = match kind {
             CardKind::PreceptRecall => 45_000,
+            CardKind::PreceptFromReferences => 15_000,
             _ => 9_000,
         };
         if score >= 0.95 && elapsed_ms > 0 && elapsed_ms < quick {
@@ -248,7 +300,7 @@ mod tests {
     }
     #[test]
     fn ids_round_trip() {
-        let id = CardId { kind: CardKind::ReferenceToPhrase, precept: 4, reference: 2 };
+        let id = CardId { deck: "q68", kind: CardKind::ReferenceToPhrase, precept: 4, reference: 2 };
         assert_eq!(CardId::decode(&id.encode()), Some(id));
     }
 }

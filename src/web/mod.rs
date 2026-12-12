@@ -35,6 +35,9 @@ pub fn router(state: AppState) -> Router {
         .route("/learn/{precept}/done", post(learn_done))
         .route("/unlock-next", post(unlock_next))
         .route("/precepts", get(precepts))
+        .route("/decks", get(decks))
+        .route("/decks/{deck}", post(select_deck))
+        .route("/voice/decks", get(voice_decks))
         .route("/settings", get(settings))
         .route("/reset", post(reset))
         .route_layer(middleware::from_fn_with_state(state.clone(), require_passcode));
@@ -121,8 +124,38 @@ async fn login(State(st): State<AppState>, Form(f): Form<LoginForm>) -> Response
 // ---------- pages ----------
 
 async fn dashboard(State(st): State<AppState>) -> Html {
-    let d = st.study.dashboard()?;
-    Ok(views::page("Today", views::dashboard(&d, st.study.corpus)))
+    let deck = st.study.current_deck();
+    let d = st.study.dashboard(deck)?;
+    Ok(views::page("Today", deck, "home", views::dashboard(&d)))
+}
+
+async fn decks(State(st): State<AppState>) -> Html {
+    let current = st.study.current_deck();
+    let mut rows = Vec::new();
+    for d in &st.study.catalog.decks {
+        let started = st.study.plan_started(d)?.map(|s| s.format("%e %b %Y").to_string());
+        rows.push((d, st.study.summary(d)?, started));
+    }
+    Ok(views::page("Study sets", current, "decks", views::decks_page(&rows, current)))
+}
+
+/// Deck names and spoken aliases for the voice controller.
+async fn voice_decks(State(st): State<AppState>) -> Response {
+    let list: Vec<serde_json::Value> = st
+        .study
+        .catalog
+        .decks
+        .iter()
+        .map(|d| serde_json::json!({ "id": d.id, "name": d.name, "spoken": d.spoken }))
+        .collect();
+    ([(header::CONTENT_TYPE, "application/json")], serde_json::Value::Array(list).to_string()).into_response()
+}
+
+async fn select_deck(State(st): State<AppState>, Path(id): Path<String>) -> Result<Response, AppError> {
+    Ok(match st.study.select_deck(&id)? {
+        Some(_) => Redirect::to("/").into_response(),
+        None => StatusCode::NOT_FOUND.into_response(),
+    })
 }
 
 #[derive(Deserialize, Default)]
@@ -134,18 +167,20 @@ struct ModeQuery {
 async fn session(State(st): State<AppState>, Query(q): Query<ModeQuery>) -> Html {
     let mode = Mode::parse(q.mode.as_deref().unwrap_or("review"));
     let minutes = st.study.minutes_today()?;
-    Ok(views::page("Session", views::session_shell(mode, minutes)))
+    let deck = st.study.current_deck();
+    Ok(views::page("Session", deck, "session", views::session_shell(deck, mode, minutes)))
 }
 
 fn next_fragment(st: &AppState, mode: Mode, after: Option<&str>) -> Html {
     let minutes = st.study.minutes_today()?;
-    let body = match st.study.next(mode, after)? {
+    let deck = st.study.current_deck();
+    let body = match st.study.next(deck, mode, after)? {
         NextStep::Ask(id) => {
             let q = st.study.question(id).ok_or_else(|| "unknown card".to_string())?;
-            let due = st.study.due_now()?;
+            let due = st.study.due_now(deck)?;
             views::question(&q, mode, due)
         }
-        NextStep::Learn(p) => views::learn_prompt(&st.study.corpus.precepts[p]),
+        NextStep::Learn(p) => views::learn_prompt(deck, &deck.corpus.precepts[p]),
         NextStep::Done { more_to_unlock } => views::done(minutes, more_to_unlock, mode),
     };
     Ok(maud::html! { (body) (views::minutes_badge(minutes, true)) })
@@ -199,9 +234,9 @@ async fn session_grade(State(st): State<AppState>, Form(f): Form<GradeForm>) -> 
 }
 
 async fn learn(State(st): State<AppState>, Path(p): Path<usize>) -> Result<Response, AppError> {
-    let corpus = st.study.corpus;
-    let Some(pr) = corpus.precepts.get(p) else { return Ok(StatusCode::NOT_FOUND.into_response()) };
-    Ok(views::page(&pr.title_case(), views::learn_page(pr, corpus.precepts.len())).into_response())
+    let deck = st.study.current_deck();
+    let Some(pr) = deck.corpus.precepts.get(p) else { return Ok(StatusCode::NOT_FOUND.into_response()) };
+    Ok(views::page(&pr.title_case(), deck, "learn", views::learn_page(deck, pr)).into_response())
 }
 
 #[derive(Deserialize)]
@@ -211,28 +246,31 @@ struct ElapsedForm {
 }
 
 async fn learn_done(State(st): State<AppState>, Path(p): Path<usize>, Form(f): Form<ElapsedForm>) -> Result<Response, AppError> {
-    if p >= st.study.corpus.precepts.len() {
+    let deck = st.study.current_deck();
+    if p >= deck.corpus.precepts.len() || deck.corpus.precepts[p].references.is_empty() {
         return Ok(StatusCode::NOT_FOUND.into_response());
     }
-    st.study.learn_done(p, f.elapsed_ms)?;
+    st.study.learn_done(deck, p, f.elapsed_ms)?;
     Ok(Redirect::to("/session").into_response())
 }
 
 async fn unlock_next(State(st): State<AppState>) -> Result<Response, AppError> {
-    Ok(match st.study.unlock_next_early()? {
+    Ok(match st.study.unlock_next_early(st.study.current_deck())? {
         Some(p) => Redirect::to(&format!("/learn/{p}")).into_response(),
         None => Redirect::to("/").into_response(),
     })
 }
 
 async fn precepts(State(st): State<AppState>) -> Html {
-    let progress = st.study.progress()?;
-    Ok(views::page("Precepts", views::precepts_page(st.study.corpus, &progress)))
+    let deck = st.study.current_deck();
+    let progress = st.study.progress(deck)?;
+    Ok(views::page("List", deck, "list", views::precepts_page(deck, &progress)))
 }
 
 async fn settings(State(st): State<AppState>) -> Html {
-    let plan = st.study.plan()?;
-    Ok(views::page("Settings", views::settings_page(&plan.start.format("%A %e %B %Y").to_string())))
+    let deck = st.study.current_deck();
+    let plan = st.study.plan(deck)?;
+    Ok(views::page("Settings", deck, "settings", views::settings_page(deck, &plan.start.format("%A %e %B %Y").to_string())))
 }
 
 #[derive(Deserialize)]
@@ -241,7 +279,7 @@ struct ResetForm {
 }
 async fn reset(State(st): State<AppState>, Form(f): Form<ResetForm>) -> Result<Response, AppError> {
     if f.confirm.as_deref() == Some("yes") {
-        st.study.reset()?;
+        st.study.reset(st.study.current_deck())?;
     }
     Ok(Redirect::to("/").into_response())
 }

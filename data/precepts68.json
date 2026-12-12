@@ -1,0 +1,1177 @@
+[
+ {
+  "number": 1,
+  "title": "What is the will of God?",
+  "count": 2,
+  "refs": [
+   {
+    "book": "Psalms",
+    "cv": "40:8",
+    "phrase": null
+   },
+   {
+    "book": "Hebrews",
+    "cv": "10:7",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 2,
+  "title": "What is the spirit?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "John",
+    "cv": "6:63",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 3,
+  "title": "What is the water?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Ephesians",
+    "cv": "5:26",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 4,
+  "title": "Who are the Saints?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Psalms",
+    "cv": "148:14",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 5,
+  "title": "Who is the world?",
+  "count": 2,
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "45:17",
+    "phrase": null
+   },
+   {
+    "book": "John",
+    "cv": "18:20",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 6,
+  "title": "Is color in the Bible?",
+  "count": 3,
+  "refs": [
+   {
+    "book": "Daniel",
+    "cv": "10:5-6",
+    "phrase": null
+   },
+   {
+    "book": "Revelation",
+    "cv": "1:14-15",
+    "phrase": null
+   },
+   {
+    "book": "Revelation",
+    "cv": "2:18",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 7,
+  "title": "What is the word of God?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "8:20",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 8,
+  "title": "What is light?",
+  "count": 2,
+  "refs": [
+   {
+    "book": "Proverbs",
+    "cv": "6:23",
+    "phrase": null
+   },
+   {
+    "book": "Psalms",
+    "cv": "119:105",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 9,
+  "title": "Why can't women wear pants?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Deuteronomy",
+    "cv": "22:5",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 10,
+  "title": "God is a spirit, he has no body?",
+  "count": 3,
+  "refs": [
+   {
+    "book": "Daniel",
+    "cv": "7:9",
+    "phrase": null
+   },
+   {
+    "book": "Exodus",
+    "cv": "33:18-23",
+    "phrase": null
+   },
+   {
+    "book": "1 Corinthians",
+    "cv": "15:44",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 11,
+  "title": "What is love?",
+  "count": 3,
+  "refs": [
+   {
+    "book": "John",
+    "cv": "14:15",
+    "phrase": null
+   },
+   {
+    "book": "1 John",
+    "cv": "5:3",
+    "phrase": null
+   },
+   {
+    "book": "2 John",
+    "cv": "6",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 12,
+  "title": "What does Egypt mean?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Exodus",
+    "cv": "20:2",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 13,
+  "title": "How did the Israelites (Negroes) get to America?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Deuteronomy",
+    "cv": "28:68",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 14,
+  "title": "Why can't we eat pork?",
+  "count": 2,
+  "refs": [
+   {
+    "book": "Leviticus",
+    "cv": "11:7",
+    "phrase": null
+   },
+   {
+    "book": "Isaiah",
+    "cv": "66:15-17",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 15,
+  "title": "No tattoos?",
+  "count": 2,
+  "refs": [
+   {
+    "book": "Leviticus",
+    "cv": "19:28",
+    "phrase": null
+   },
+   {
+    "book": "Leviticus",
+    "cv": "21:5",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 16,
+  "title": "Through faith we keep no laws?",
+  "count": 2,
+  "refs": [
+   {
+    "book": "Romans",
+    "cv": "3:31",
+    "phrase": null
+   },
+   {
+    "book": "Revelation",
+    "cv": "14:12",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 17,
+  "title": "The spirit of prophecy is?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Revelation",
+    "cv": "19:10",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 18,
+  "title": "Men wore robes, not pants?",
+  "count": 3,
+  "refs": [
+   {
+    "book": "Exodus",
+    "cv": "28:41-43",
+    "phrase": null
+   },
+   {
+    "book": "Daniel",
+    "cv": "3:21",
+    "phrase": null
+   },
+   {
+    "book": "Ecclesiasticus",
+    "cv": "45:8",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 19,
+  "title": "The tribe of Christ?",
+  "count": 3,
+  "refs": [
+   {
+    "book": "Matthew",
+    "cv": "1:1",
+    "phrase": null
+   },
+   {
+    "book": "Hebrews",
+    "cv": "7:14",
+    "phrase": null
+   },
+   {
+    "book": "Romans",
+    "cv": "9:3-5",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 20,
+  "title": "Christ died for the sins of all people?",
+  "count": 3,
+  "refs": [
+   {
+    "book": "Matthew",
+    "cv": "1:21",
+    "phrase": null
+   },
+   {
+    "book": "Romans",
+    "cv": "9:3-5",
+    "phrase": null
+   },
+   {
+    "book": "Acts",
+    "cv": "5:31",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 21,
+  "title": "Our righteousness?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Deuteronomy",
+    "cv": "6:25",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 22,
+  "title": "Who is the top witness?",
+  "count": 2,
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "55:4",
+    "phrase": null
+   },
+   {
+    "book": "Revelation",
+    "cv": "1:5",
+    "phrase": null
+   }
+  ],
+  "note": "Answer: Christ."
+ },
+ {
+  "number": 23,
+  "title": "Who are God's witnesses?",
+  "count": 3,
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "44:8",
+    "phrase": null
+   },
+   {
+    "book": "Isaiah",
+    "cv": "43:10",
+    "phrase": null
+   },
+   {
+    "book": "Joshua",
+    "cv": "24:22",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 24,
+  "title": "Who are the elect?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "45:4",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 25,
+  "title": "Who are God's servants?",
+  "count": 4,
+  "refs": [
+   {
+    "book": "Leviticus",
+    "cv": "25:55",
+    "phrase": null
+   },
+   {
+    "book": "Isaiah",
+    "cv": "44:1",
+    "phrase": null
+   },
+   {
+    "book": "Isaiah",
+    "cv": "44:21",
+    "phrase": null
+   },
+   {
+    "book": "Isaiah",
+    "cv": "49:3",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 26,
+  "title": "How must the Bible be read?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "28:10",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 27,
+  "title": "What is sin?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "1 John",
+    "cv": "3:4",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 28,
+  "title": "What is truth?",
+  "count": 5,
+  "refs": [
+   {
+    "book": "Psalms",
+    "cv": "119:142",
+    "phrase": null
+   },
+   {
+    "book": "John",
+    "cv": "17:17",
+    "phrase": null
+   },
+   {
+    "book": "John",
+    "cv": "8:32",
+    "phrase": null
+   },
+   {
+    "book": "John",
+    "cv": "14:6",
+    "phrase": null
+   },
+   {
+    "book": "Psalms",
+    "cv": "119:151",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 29,
+  "title": "What is knowledge?",
+  "count": 2,
+  "refs": [
+   {
+    "book": "Malachi",
+    "cv": "2:7",
+    "phrase": null
+   },
+   {
+    "book": "Proverbs",
+    "cv": "1:7",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 30,
+  "title": "Speak in tongues?",
+  "count": 3,
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "28:11",
+    "phrase": null
+   },
+   {
+    "book": "Acts",
+    "cv": "2:1-4",
+    "phrase": null
+   },
+   {
+    "book": "1 Corinthians",
+    "cv": "14:21",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 31,
+  "title": "God is love, he hates no one?",
+  "count": 2,
+  "refs": [
+   {
+    "book": "Malachi",
+    "cv": "1:1-3",
+    "phrase": null
+   },
+   {
+    "book": "Romans",
+    "cv": "9:13",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 32,
+  "title": "What is the Holy Ghost?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Acts",
+    "cv": "7:51-53",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 33,
+  "title": "Who are the called?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "48:12",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 34,
+  "title": "Christ ended the law?",
+  "count": 2,
+  "refs": [
+   {
+    "book": "Matthew",
+    "cv": "5:17",
+    "phrase": null
+   },
+   {
+    "book": "John",
+    "cv": "1:17",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 35,
+  "title": "As long as I believe?",
+  "count": 4,
+  "refs": [
+   {
+    "book": "John",
+    "cv": "7:38",
+    "phrase": null
+   },
+   {
+    "book": "Ecclesiasticus",
+    "cv": "32:24",
+    "phrase": null
+   },
+   {
+    "book": "Titus",
+    "cv": "3:8",
+    "phrase": null
+   },
+   {
+    "book": "Acts",
+    "cv": "21:20",
+    "phrase": null
+   }
+  ],
+  "note": "The PDF writes \"Estais 32:24\"; read here as Ecclesiasticus 32:24."
+ },
+ {
+  "number": 36,
+  "title": "The Bible was written by man?",
+  "count": 2,
+  "refs": [
+   {
+    "book": "2 Peter",
+    "cv": "1:20-21",
+    "phrase": null
+   },
+   {
+    "book": "2 Timothy",
+    "cv": "3:16",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 37,
+  "title": "Women can wear pants now?",
+  "count": 4,
+  "refs": [
+   {
+    "book": "Romans",
+    "cv": "12:2",
+    "phrase": null
+   },
+   {
+    "book": "1 John",
+    "cv": "2:15-17",
+    "phrase": null
+   },
+   {
+    "book": "James",
+    "cv": "4:4",
+    "phrase": null
+   },
+   {
+    "book": "1 Thessalonians",
+    "cv": "5:22",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 38,
+  "title": "God loves homos?",
+  "count": 5,
+  "refs": [
+   {
+    "book": "Leviticus",
+    "cv": "18:22",
+    "phrase": null
+   },
+   {
+    "book": "Leviticus",
+    "cv": "20:13",
+    "phrase": null
+   },
+   {
+    "book": "Romans",
+    "cv": "1:26",
+    "phrase": null
+   },
+   {
+    "book": "Romans",
+    "cv": "6:23",
+    "phrase": null
+   },
+   {
+    "book": "Colossians",
+    "cv": "3:5",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 39,
+  "title": "No bald heads, shaved off beards?",
+  "count": 3,
+  "refs": [
+   {
+    "book": "Leviticus",
+    "cv": "19:27-28",
+    "phrase": null
+   },
+   {
+    "book": "Leviticus",
+    "cv": "21:5",
+    "phrase": null
+   },
+   {
+    "book": "Leviticus",
+    "cv": "13:40-42",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 40,
+  "title": "No Christmas?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Jeremiah",
+    "cv": "10",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 41,
+  "title": "No Halloween, etc?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Colossians",
+    "cv": "2:8",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 42,
+  "title": "All families of the earth be blessed?",
+  "count": 2,
+  "refs": [
+   {
+    "book": "Genesis",
+    "cv": "18:18",
+    "phrase": null
+   },
+   {
+    "book": "Acts",
+    "cv": "3:25-26",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 43,
+  "title": "Immaculate conception?",
+  "count": 3,
+  "refs": [
+   {
+    "book": "Hebrews",
+    "cv": "2:16-17",
+    "phrase": null
+   },
+   {
+    "book": "Psalms",
+    "cv": "132:10-11",
+    "phrase": null
+   },
+   {
+    "book": "Acts",
+    "cv": "2:30",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 44,
+  "title": "Christ is the end of the law (Romans 10:4)?",
+  "count": 2,
+  "refs": [
+   {
+    "book": "Psalms",
+    "cv": "119:27",
+    "phrase": null
+   },
+   {
+    "book": "Psalms",
+    "cv": "119:18",
+    "phrase": null
+   }
+  ],
+  "note": "Wondrous works is the laws!"
+ },
+ {
+  "number": 45,
+  "title": "What is righteousness?",
+  "count": 2,
+  "refs": [
+   {
+    "book": "Deuteronomy",
+    "cv": "6:25",
+    "phrase": null
+   },
+   {
+    "book": "Psalms",
+    "cv": "119:172",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 46,
+  "title": "I can eat pork! All animals are clean? You can't judge me!",
+  "count": 0,
+  "refs": [],
+  "note": "The objection quotes 1 Timothy 4:4, Galatians 2:16, Galatians 2:7-9 and Colossians 2:16. The PDF gives no answer scriptures, so this one isn't quizzed."
+ },
+ {
+  "number": 47,
+  "title": "Only God can judge me!",
+  "count": 1,
+  "refs": [
+   {
+    "book": "1 Corinthians",
+    "cv": "2:15",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 48,
+  "title": "Well I feel God is love!",
+  "count": 2,
+  "refs": [
+   {
+    "book": "Proverbs",
+    "cv": "28:26",
+    "phrase": null
+   },
+   {
+    "book": "Psalms",
+    "cv": "94:11",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 49,
+  "title": "White man changed the calendar so we can't really know what the Sabbath day is?",
+  "count": 2,
+  "refs": [
+   {
+    "book": "Judges",
+    "cv": "5:11",
+    "phrase": null
+   },
+   {
+    "book": "Titus",
+    "cv": "2:12",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 50,
+  "title": "We're under grace!",
+  "count": 2,
+  "refs": [
+   {
+    "book": "Romans",
+    "cv": "6:1-2",
+    "phrase": null
+   },
+   {
+    "book": "John",
+    "cv": "1:17",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 51,
+  "title": "Who are the redeemed?",
+  "count": 2,
+  "refs": [
+   {
+    "book": "Psalms",
+    "cv": "130:7-8",
+    "phrase": null
+   },
+   {
+    "book": "Isaiah",
+    "cv": "43:1",
+    "phrase": null
+   }
+  ],
+  "note": "The PDF writes \"Es 43:1\"; read here as Isaiah 43:1."
+ },
+ {
+  "number": 52,
+  "title": "Who is grace for? Grace is for all nations?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Zechariah",
+    "cv": "12:10",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 53,
+  "title": "How do you know John didn't see Christ in spiritual form?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Revelation",
+    "cv": "1:10",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 54,
+  "title": "What is the seal?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "8:16",
+    "phrase": null
+   }
+  ],
+  "note": "The seal is the law."
+ },
+ {
+  "number": 55,
+  "title": "Who is the word?",
+  "count": 3,
+  "refs": [
+   {
+    "book": "Revelation",
+    "cv": "19:13",
+    "phrase": null
+   },
+   {
+    "book": "John",
+    "cv": "1:1",
+    "phrase": null
+   },
+   {
+    "book": "John",
+    "cv": "1:14",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 56,
+  "title": "What is the Gospel?",
+  "count": 3,
+  "refs": [
+   {
+    "book": "Hebrews",
+    "cv": "3:16-19",
+    "phrase": null
+   },
+   {
+    "book": "Hebrews",
+    "cv": "4:1-2",
+    "phrase": null
+   },
+   {
+    "book": "1 Timothy",
+    "cv": "1:9-11",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 57,
+  "title": "Who is the church?",
+  "count": 2,
+  "refs": [
+   {
+    "book": "Acts",
+    "cv": "7:38",
+    "phrase": null
+   },
+   {
+    "book": "Hebrews",
+    "cv": "12:23",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 58,
+  "title": "Who is the firstborn?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Exodus",
+    "cv": "4:22",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 59,
+  "title": "How does God plead?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "66:15-16",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 60,
+  "title": "Who or what is the olive tree?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Jeremiah",
+    "cv": "11:16",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 61,
+  "title": "What is comfort?",
+  "count": 2,
+  "refs": [
+   {
+    "book": "Psalms",
+    "cv": "119:50",
+    "phrase": null
+   },
+   {
+    "book": "Romans",
+    "cv": "15:4",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 62,
+  "title": "America is spiritual Babylon?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Psalms",
+    "cv": "137:7",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 63,
+  "title": "Who are the beloved?",
+  "count": 2,
+  "refs": [
+   {
+    "book": "Jeremiah",
+    "cv": "12:7-8",
+    "phrase": null
+   },
+   {
+    "book": "Jeremiah",
+    "cv": "11:15-16",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 64,
+  "title": "For who is grace?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Zechariah",
+    "cv": "12:10",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 65,
+  "title": "What tribe is Christ from?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Hebrews",
+    "cv": "7:14",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 67,
+  "title": "Who are the justified?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "45:25",
+    "phrase": null
+   }
+  ],
+  "note": null
+ },
+ {
+  "number": 68,
+  "title": "For who is redemption?",
+  "count": 1,
+  "refs": [
+   {
+    "book": "Psalms",
+    "cv": "130:7-8",
+    "phrase": null
+   }
+  ],
+  "note": null
+ }
+]
