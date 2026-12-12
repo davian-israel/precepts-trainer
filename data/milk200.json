@@ -1,0 +1,3494 @@
+[
+ {
+  "number": 1,
+  "title": "What is the truth?",
+  "refs": [
+   {
+    "book": "Psalms",
+    "cv": "119:142",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 2,
+  "title": "What is the light?",
+  "refs": [
+   {
+    "book": "Proverbs",
+    "cv": "6:23",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 3,
+  "title": "What is love?",
+  "refs": [
+   {
+    "book": "1 John",
+    "cv": "5:3",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 4,
+  "title": "What is righteousness?",
+  "refs": [
+   {
+    "book": "Deuteronomy",
+    "cv": "6:25",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 5,
+  "title": "Who are God's chosen?",
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "44:1",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 6,
+  "title": "Who are God's elect?",
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "45:4",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 7,
+  "title": "Who are the saints?",
+  "refs": [
+   {
+    "book": "Psalms",
+    "cv": "148:14",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 8,
+  "title": "What is the word?",
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "8:20",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 9,
+  "title": "Who did God foreknow?",
+  "refs": [
+   {
+    "book": "Amos",
+    "cv": "3:1-2",
+    "phrase": null
+   },
+   {
+    "book": "Romans",
+    "cv": "11:1-2",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 10,
+  "title": "Who does God love?",
+  "refs": [
+   {
+    "book": "Malachi",
+    "cv": "1:2",
+    "phrase": null
+   },
+   {
+    "book": "Romans",
+    "cv": "9:13",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 11,
+  "title": "Who is the church of God?",
+  "refs": [
+   {
+    "book": "Acts",
+    "cv": "7:37-38",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 12,
+  "title": "Prove that there is color in the Bible.",
+  "refs": [
+   {
+    "book": "Genesis",
+    "cv": "2:7",
+    "phrase": null
+   },
+   {
+    "book": "Job",
+    "cv": "30:30",
+    "phrase": null
+   },
+   {
+    "book": "Song of Solomon",
+    "cv": "1:5",
+    "phrase": null
+   },
+   {
+    "book": "Jeremiah",
+    "cv": "14:2",
+    "phrase": null
+   },
+   {
+    "book": "Lamentations",
+    "cv": "4:7-8",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 5
+ },
+ {
+  "number": 13,
+  "title": "What is the Holy Ghost?",
+  "refs": [
+   {
+    "book": "Acts",
+    "cv": "7:51-53",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 14,
+  "title": "Prove that Christ had an earthly father.",
+  "refs": [
+   {
+    "book": "2 Samuel",
+    "cv": "7:12",
+    "phrase": null
+   },
+   {
+    "book": "Psalms",
+    "cv": "132:11",
+    "phrase": null
+   },
+   {
+    "book": "Wisdom of Solomon",
+    "cv": "7:1-6",
+    "phrase": null
+   },
+   {
+    "book": "Matthew",
+    "cv": "1:16",
+    "phrase": null
+   },
+   {
+    "book": "Matthew",
+    "cv": "13:55-56",
+    "phrase": null
+   },
+   {
+    "book": "John",
+    "cv": "1:45",
+    "phrase": null
+   },
+   {
+    "book": "Acts",
+    "cv": "2:30",
+    "phrase": null
+   },
+   {
+    "book": "Romans",
+    "cv": "1:3",
+    "phrase": null
+   },
+   {
+    "book": "Hebrews",
+    "cv": "2:16",
+    "phrase": null
+   },
+   {
+    "book": "1 John",
+    "cv": "4:2",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 10
+ },
+ {
+  "number": 15,
+  "title": "Who are the real gentiles?",
+  "refs": [
+   {
+    "book": "Genesis",
+    "cv": "10:2-7",
+    "phrase": null
+   },
+   {
+    "book": "Isaiah",
+    "cv": "60:10-12",
+    "phrase": null
+   },
+   {
+    "book": "Jeremiah",
+    "cv": "46:1-2",
+    "phrase": null
+   },
+   {
+    "book": "1 Esdras",
+    "cv": "8:69",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 4
+ },
+ {
+  "number": 16,
+  "title": "Prove what captivity Christ was in.",
+  "refs": [
+   {
+    "book": "John",
+    "cv": "11:47-48",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 17,
+  "title": "Prove where the Israelites are being called strangers.",
+  "refs": [
+   {
+    "book": "Obadiah",
+    "cv": "12",
+    "phrase": null
+   },
+   {
+    "book": "Ephesians",
+    "cv": "2:12",
+    "phrase": null
+   },
+   {
+    "book": "Ephesians",
+    "cv": "2:19",
+    "phrase": null
+   },
+   {
+    "book": "1 Peter",
+    "cv": "1:1",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 4
+ },
+ {
+  "number": 18,
+  "title": "Prove where the Israelites are being called heathens.",
+  "refs": [
+   {
+    "book": "Ezekiel",
+    "cv": "20:32",
+    "phrase": null
+   },
+   {
+    "book": "Ezekiel",
+    "cv": "25:8",
+    "phrase": null
+   },
+   {
+    "book": "Galatians",
+    "cv": "3:8",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 3
+ },
+ {
+  "number": 19,
+  "title": "Prove where the Israelites are being called gentiles.",
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "11:10-12",
+    "phrase": null
+   },
+   {
+    "book": "Hosea",
+    "cv": "1:10-11",
+    "phrase": null
+   },
+   {
+    "book": "2 Maccabees",
+    "cv": "6:9",
+    "phrase": null
+   },
+   {
+    "book": "Matthew",
+    "cv": "4:15",
+    "phrase": null
+   },
+   {
+    "book": "John",
+    "cv": "7:35",
+    "phrase": null
+   },
+   {
+    "book": "Romans",
+    "cv": "9:24-26",
+    "phrase": null
+   },
+   {
+    "book": "1 Corinthians",
+    "cv": "12:2",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 7
+ },
+ {
+  "number": 20,
+  "title": "Prove that repentance is only for Israel.",
+  "refs": [
+   {
+    "book": "Luke",
+    "cv": "1:68-72",
+    "phrase": null
+   },
+   {
+    "book": "Acts",
+    "cv": "5:31",
+    "phrase": null
+   },
+   {
+    "book": "Romans",
+    "cv": "9:4",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 3
+ },
+ {
+  "number": 21,
+  "title": "Prove the nationality of the Samaritan woman from John 4.",
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "7:9",
+    "phrase": null
+   },
+   {
+    "book": "John",
+    "cv": "4:12",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 22,
+  "title": "Prove in the New Testament who God's people are.",
+  "refs": [
+   {
+    "book": "Matthew",
+    "cv": "2:6",
+    "phrase": null
+   },
+   {
+    "book": "Acts",
+    "cv": "13:17",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 23,
+  "title": "Prove what spiritual is.",
+  "refs": [
+   {
+    "book": "Romans",
+    "cv": "7:14",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 24,
+  "title": "What is the “world” in John 3:16?",
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "45:17",
+    "phrase": null
+   },
+   {
+    "book": "John",
+    "cv": "18:20",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 25,
+  "title": "Prove what the punishment is for men or women dressing in strange apparel.",
+  "refs": [
+   {
+    "book": "Zephaniah",
+    "cv": "1:8",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 26,
+  "title": "Prove that both covenants are with Israel in the New Testament.",
+  "refs": [
+   {
+    "book": "Romans",
+    "cv": "9:4",
+    "phrase": null
+   },
+   {
+    "book": "Hebrews",
+    "cv": "8:8-10",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 27,
+  "title": "Who did God give the laws to?",
+  "refs": [
+   {
+    "book": "Leviticus",
+    "cv": "26:46",
+    "phrase": null
+   },
+   {
+    "book": "Psalms",
+    "cv": "78:5",
+    "phrase": null
+   },
+   {
+    "book": "Psalms",
+    "cv": "147:19-20",
+    "phrase": null
+   },
+   {
+    "book": "Romans",
+    "cv": "9:4",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 4
+ },
+ {
+  "number": 28,
+  "title": "Prove that Israel would have various skin tones (wide range).",
+  "refs": [
+   {
+    "book": "Jeremiah",
+    "cv": "12:9",
+    "phrase": null
+   },
+   {
+    "book": "Hosea",
+    "cv": "7:8",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 29,
+  "title": "Prove what the horn is.",
+  "refs": [
+   {
+    "book": "Daniel",
+    "cv": "8:21",
+    "phrase": null
+   }
+  ],
+  "note": "The Horn represents kingship in the Bible.",
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 30,
+  "title": "Prove who the wicked is.",
+  "refs": [
+   {
+    "book": "Job",
+    "cv": "9:24",
+    "phrase": null
+   },
+   {
+    "book": "Malachi",
+    "cv": "1:4",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 31,
+  "title": "Prove that we are commanded to show our people their sins.",
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "58:1",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 32,
+  "title": "What is the whole duty of man?",
+  "refs": [
+   {
+    "book": "Ecclesiastes",
+    "cv": "12:13",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 33,
+  "title": "What are we commanded to seek out of?",
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "34:16",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 34,
+  "title": "What is the precept for sealed?",
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "8:16",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 35,
+  "title": "Prove that we do not celebrate birthdays.",
+  "refs": [
+   {
+    "book": "Job",
+    "cv": "1:4-5",
+    "phrase": null
+   },
+   {
+    "book": "Job",
+    "cv": "3:3",
+    "phrase": null
+   },
+   {
+    "book": "Ecclesiastes",
+    "cv": "7:1",
+    "phrase": null
+   },
+   {
+    "book": "Jeremiah",
+    "cv": "20:14",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 4
+ },
+ {
+  "number": 36,
+  "title": "Prove that Moses came down with more than just ten commandments.",
+  "refs": [
+   {
+    "book": "Nehemiah",
+    "cv": "9:13-14",
+    "phrase": null
+   },
+   {
+    "book": "2 Esdras",
+    "cv": "14:3-5",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 37,
+  "title": "Prove that we cannot cook on the Sabbath.",
+  "refs": [
+   {
+    "book": "Exodus",
+    "cv": "16:23",
+    "phrase": null
+   },
+   {
+    "book": "Exodus",
+    "cv": "35:3",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 38,
+  "title": "Prove that under Christ we are to have one wife.",
+  "refs": [
+   {
+    "book": "Matthew",
+    "cv": "19:4-6",
+    "phrase": null
+   },
+   {
+    "book": "1 Corinthians",
+    "cv": "7:2",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 39,
+  "title": "Prove that Israel is who Christ came for.",
+  "refs": [
+   {
+    "book": "Matthew",
+    "cv": "15:24",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 40,
+  "title": "Prove that the whole world belongs to Israel.",
+  "refs": [
+   {
+    "book": "2 Esdras",
+    "cv": "6:54-55",
+    "phrase": null
+   },
+   {
+    "book": "2 Esdras",
+    "cv": "7:10-11",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 41,
+  "title": "Prove that women cannot wear pants.",
+  "refs": [
+   {
+    "book": "Deuteronomy",
+    "cv": "22:5",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 42,
+  "title": "Prove that rape is a sin.",
+  "refs": [
+   {
+    "book": "Deuteronomy",
+    "cv": "22:25",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 43,
+  "title": "Prove that we must wear fringes.",
+  "refs": [
+   {
+    "book": "Numbers",
+    "cv": "15:38-40",
+    "phrase": null
+   },
+   {
+    "book": "Deuteronomy",
+    "cv": "22:12",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 44,
+  "title": "List the books and chapters where the dietary laws can be found.",
+  "refs": [
+   {
+    "book": "Leviticus",
+    "cv": "11",
+    "phrase": null
+   },
+   {
+    "book": "Deuteronomy",
+    "cv": "14",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 45,
+  "title": "List the book and chapter where all the sexual sins can be found.",
+  "refs": [
+   {
+    "book": "Leviticus",
+    "cv": "18",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 46,
+  "title": "What scripture proves the color of Esau?",
+  "refs": [
+   {
+    "book": "Genesis",
+    "cv": "25:25",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 47,
+  "title": "Prove that we must work.",
+  "refs": [
+   {
+    "book": "2 Thessalonians",
+    "cv": "3:10",
+    "phrase": null
+   },
+   {
+    "book": "1 Timothy",
+    "cv": "5:8",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 48,
+  "title": "What is the order of man and woman according to God?",
+  "refs": [
+   {
+    "book": "1 Corinthians",
+    "cv": "11:3",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 49,
+  "title": "How do you receive understanding?",
+  "refs": [
+   {
+    "book": "Psalms",
+    "cv": "111:10",
+    "phrase": null
+   },
+   {
+    "book": "Isaiah",
+    "cv": "28:9-10",
+    "phrase": null
+   },
+   {
+    "book": "Ecclesiasticus",
+    "cv": "21:11",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 3
+ },
+ {
+  "number": 50,
+  "title": "Who is salvation for?",
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "45:17",
+    "phrase": null
+   },
+   {
+    "book": "Luke",
+    "cv": "1:68-72",
+    "phrase": null
+   },
+   {
+    "book": "Acts",
+    "cv": "5:31",
+    "phrase": null
+   },
+   {
+    "book": "Romans",
+    "cv": "11:26",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 4
+ },
+ {
+  "number": 51,
+  "title": "Prove what being born again is.",
+  "refs": [
+   {
+    "book": "John",
+    "cv": "3:3-5",
+    "phrase": null
+   },
+   {
+    "book": "John",
+    "cv": "6:63",
+    "phrase": null
+   },
+   {
+    "book": "Ephesians",
+    "cv": "5:26",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 3
+ },
+ {
+  "number": 52,
+  "title": "Prove that the Israelites are referred to as angels in their fleshly bodies.",
+  "refs": [
+   {
+    "book": "Revelation",
+    "cv": "22:16",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 53,
+  "title": "Prove that faith without works is dead.",
+  "refs": [
+   {
+    "book": "James",
+    "cv": "2:17",
+    "phrase": null
+   },
+   {
+    "book": "James",
+    "cv": "2:20",
+    "phrase": null
+   },
+   {
+    "book": "James",
+    "cv": "2:26",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 3
+ },
+ {
+  "number": 54,
+  "title": "Prove the sacrificial law is dead.",
+  "refs": [
+   {
+    "book": "Romans",
+    "cv": "8:2",
+    "phrase": null
+   },
+   {
+    "book": "Hebrews",
+    "cv": "10:1-10",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 55,
+  "title": "Prove that Christ freed us from the law of sin and death.",
+  "refs": [
+   {
+    "book": "Romans",
+    "cv": "8:2",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 56,
+  "title": "Prove Paul stated that we must keep the laws in this present world.",
+  "refs": [
+   {
+    "book": "Titus",
+    "cv": "2:11-12",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 57,
+  "title": "Prove that a man must rule his own household.",
+  "refs": [
+   {
+    "book": "1 Timothy",
+    "cv": "3:5",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 58,
+  "title": "Who must the woman learn from?",
+  "refs": [
+   {
+    "book": "1 Corinthians",
+    "cv": "14:34-35",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 59,
+  "title": "Prove that the body must be on one accord.",
+  "refs": [
+   {
+    "book": "Ephesians",
+    "cv": "4:3-6",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 60,
+  "title": "Prove that Christ did not baptize anyone by dipping them in water.",
+  "refs": [
+   {
+    "book": "Matthew",
+    "cv": "3:11",
+    "phrase": null
+   },
+   {
+    "book": "John",
+    "cv": "4:1-2",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 61,
+  "title": "Prove that everything must be done decently and in order.",
+  "refs": [
+   {
+    "book": "1 Corinthians",
+    "cv": "14:40",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 62,
+  "title": "Prove that all of Paul's writings are the commandments of the lord.",
+  "refs": [
+   {
+    "book": "1 Corinthians",
+    "cv": "14:37",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 63,
+  "title": "Prove that Christ told us not to sin.",
+  "refs": [
+   {
+    "book": "John",
+    "cv": "5:14",
+    "phrase": null
+   },
+   {
+    "book": "John",
+    "cv": "8:11",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 64,
+  "title": "Prove that Paul told us not to sin.",
+  "refs": [
+   {
+    "book": "Romans",
+    "cv": "6:1-2",
+    "phrase": null
+   },
+   {
+    "book": "Romans",
+    "cv": "6:15",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 65,
+  "title": "Prove that John told us not to sin.",
+  "refs": [
+   {
+    "book": "1 John",
+    "cv": "2:1",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 66,
+  "title": "How do you get into heaven?",
+  "refs": [
+   {
+    "book": "Matthew",
+    "cv": "19:16-17",
+    "phrase": null
+   },
+   {
+    "book": "Revelation",
+    "cv": "22:14",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 67,
+  "title": "How do we know that we know God?",
+  "refs": [
+   {
+    "book": "1 John",
+    "cv": "2:3-4",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 68,
+  "title": "Prove what believing in God is.",
+  "refs": [
+   {
+    "book": "Ecclesiasticus",
+    "cv": "32:24",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 69,
+  "title": "Prove that the Israelites built pyramids.",
+  "refs": [
+   {
+    "book": "1 Maccabees",
+    "cv": "13:28",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 70,
+  "title": "Prove how to properly fast.",
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "58:3-9",
+    "phrase": null
+   },
+   {
+    "book": "Jonah",
+    "cv": "3:5-7",
+    "phrase": null
+   },
+   {
+    "book": "Luke",
+    "cv": "4:1-2",
+    "phrase": null
+   },
+   {
+    "book": "Acts",
+    "cv": "27:33",
+    "phrase": null
+   },
+   {
+    "book": "1 Corinthians",
+    "cv": "7:3-5",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 5
+ },
+ {
+  "number": 71,
+  "title": "Prove where the word months comes from.",
+  "refs": [
+   {
+    "book": "Ecclesiasticus",
+    "cv": "43:7-8",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 72,
+  "title": "Prove that we should not deal with witchcraft.",
+  "refs": [
+   {
+    "book": "Exodus",
+    "cv": "22:18",
+    "phrase": null
+   },
+   {
+    "book": "Deuteronomy",
+    "cv": "18:10-12",
+    "phrase": null
+   },
+   {
+    "book": "1 Samuel",
+    "cv": "15:23",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 3
+ },
+ {
+  "number": 73,
+  "title": "What is knowledge?",
+  "refs": [
+   {
+    "book": "Malachi",
+    "cv": "2:7",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 74,
+  "title": "Prove what your heart is.",
+  "refs": [
+   {
+    "book": "Mark",
+    "cv": "7:21-23",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 75,
+  "title": "What is the precept for being spiritually dead?",
+  "refs": [
+   {
+    "book": "Proverbs",
+    "cv": "21:16",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 76,
+  "title": "Prove that the men must have beards.",
+  "refs": [
+   {
+    "book": "Leviticus",
+    "cv": "19:27",
+    "phrase": null
+   },
+   {
+    "book": "Leviticus",
+    "cv": "21:5",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 77,
+  "title": "Prove that we cannot get tattoos.",
+  "refs": [
+   {
+    "book": "Leviticus",
+    "cv": "19:28",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 78,
+  "title": "Prove that we cannot buy or sell on the Sabbath.",
+  "refs": [
+   {
+    "book": "Nehemiah",
+    "cv": "10:31",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 79,
+  "title": "Prove that we cannot marry the other nations.",
+  "refs": [
+   {
+    "book": "Deuteronomy",
+    "cv": "7:3-4",
+    "phrase": null
+   },
+   {
+    "book": "Joshua",
+    "cv": "23:12-13",
+    "phrase": null
+   },
+   {
+    "book": "Nehemiah",
+    "cv": "13:23-27",
+    "phrase": null
+   },
+   {
+    "book": "Tobit",
+    "cv": "4:12-13",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 4
+ },
+ {
+  "number": 80,
+  "title": "Prove that we cannot cook or heat up food on the Sabbath.",
+  "refs": [
+   {
+    "book": "Exodus",
+    "cv": "16:23",
+    "phrase": null
+   },
+   {
+    "book": "Exodus",
+    "cv": "35:3",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 81,
+  "title": "Prove who your neighbor is.",
+  "refs": [
+   {
+    "book": "Leviticus",
+    "cv": "19:17-18",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 82,
+  "title": "Prove who your brother is.",
+  "refs": [
+   {
+    "book": "Leviticus",
+    "cv": "19:17-18",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 83,
+  "title": "Prove you cannot have sex with your wife while she is on her cycle.",
+  "refs": [
+   {
+    "book": "Leviticus",
+    "cv": "20:18",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 84,
+  "title": "Prove that blonde hair is unclean.",
+  "refs": [
+   {
+    "book": "Leviticus",
+    "cv": "13:29-30",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 85,
+  "title": "Prove how long your wife is unclean after giving birth to a girl.",
+  "refs": [
+   {
+    "book": "Leviticus",
+    "cv": "12:5",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 86,
+  "title": "Prove what makes us live.",
+  "refs": [
+   {
+    "book": "Proverbs",
+    "cv": "7:2",
+    "phrase": null
+   },
+   {
+    "book": "Baruch",
+    "cv": "4:1",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 87,
+  "title": "Prove that Esau will live by the sword.",
+  "refs": [
+   {
+    "book": "Genesis",
+    "cv": "27:38-40",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 88,
+  "title": "Prove that we must keep the commandments and the faith of Christ.",
+  "refs": [
+   {
+    "book": "Revelation",
+    "cv": "14:12",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 89,
+  "title": "Prove that if we don't keep the commandments we will not get the kingdom.",
+  "refs": [
+   {
+    "book": "Matthew",
+    "cv": "5:19",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 90,
+  "title": "Prove where the skin color of Christ can be found.",
+  "refs": [
+   {
+    "book": "Daniel",
+    "cv": "10:5-6",
+    "phrase": null
+   },
+   {
+    "book": "Revelation",
+    "cv": "1:14-15",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 91,
+  "title": "Prove that the women must submit to their husbands.",
+  "refs": [
+   {
+    "book": "Ephesians",
+    "cv": "5:22",
+    "phrase": null
+   },
+   {
+    "book": "Colossians",
+    "cv": "3:18",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 92,
+  "title": "Prove that once you confess your sins and start to keep the laws you are a new creature.",
+  "refs": [
+   {
+    "book": "2 Corinthians",
+    "cv": "5:17",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 93,
+  "title": "Prove we cannot pray in the streets.",
+  "refs": [
+   {
+    "book": "Matthew",
+    "cv": "6:5-6",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 94,
+  "title": "Prove the importance of giving alms.",
+  "refs": [
+   {
+    "book": "Tobit",
+    "cv": "4:10",
+    "phrase": null
+   },
+   {
+    "book": "Tobit",
+    "cv": "12:8-9",
+    "phrase": null
+   },
+   {
+    "book": "Ecclesiasticus",
+    "cv": "3:30",
+    "phrase": null
+   },
+   {
+    "book": "Ecclesiasticus",
+    "cv": "12:3",
+    "phrase": null
+   },
+   {
+    "book": "Ecclesiasticus",
+    "cv": "17:22",
+    "phrase": null
+   },
+   {
+    "book": "Ecclesiasticus",
+    "cv": "40:24",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 6
+ },
+ {
+  "number": 95,
+  "title": "Prove that a woman cannot divorce her believing husband.",
+  "refs": [
+   {
+    "book": "Romans",
+    "cv": "7:2-3",
+    "phrase": null
+   },
+   {
+    "book": "1 Corinthians",
+    "cv": "7:39",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 96,
+  "title": "Prove that Israelites lived in Rome.",
+  "refs": [
+   {
+    "book": "Acts",
+    "cv": "18:2",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 97,
+  "title": "Prove that Israelites lived in Egypt in the New Testament.",
+  "refs": [
+   {
+    "book": "Acts",
+    "cv": "2:10",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 98,
+  "title": "Prove that the Israelites will be scattered amongst all nations.",
+  "refs": [
+   {
+    "book": "Deuteronomy",
+    "cv": "4:27",
+    "phrase": null
+   },
+   {
+    "book": "James",
+    "cv": "1:1",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 99,
+  "title": "Prove how God feels about the other nations.",
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "40:15-17",
+    "phrase": null
+   },
+   {
+    "book": "2 Esdras",
+    "cv": "6:54-59",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 100,
+  "title": "Prove in the New Testament that the world Christ spoke of in John 3:16 were the Jews.",
+  "refs": [
+   {
+    "book": "John",
+    "cv": "18:20",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 101,
+  "title": "Prove that there were Jews who believed in Christ.",
+  "refs": [
+   {
+    "book": "John",
+    "cv": "8:31",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 102,
+  "title": "Prove that some of the northern kingdom would be dark and that some would be light.",
+  "refs": [
+   {
+    "book": "Hosea",
+    "cv": "7:8",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 103,
+  "title": "Prove that the northern kingdom was called not a people.",
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "7:8",
+    "phrase": null
+   },
+   {
+    "book": "Hosea",
+    "cv": "1:10",
+    "phrase": null
+   },
+   {
+    "book": "Romans",
+    "cv": "9:25-26",
+    "phrase": null
+   },
+   {
+    "book": "1 Peter",
+    "cv": "2:10",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 4
+ },
+ {
+  "number": 104,
+  "title": "Prove that the atrocities that happened to Israel happened to no other nation.",
+  "refs": [
+   {
+    "book": "Daniel",
+    "cv": "9:11-12",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 105,
+  "title": "Prove that Judah and Israel would be oppressed together.",
+  "refs": [
+   {
+    "book": "Jeremiah",
+    "cv": "50:33",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 106,
+  "title": "List all twelve tribes and who they are today.",
+  "refs": [],
+  "note": null,
+  "answer": "Judah - American Blacks\nBenjamin - West Indian Blacks\nLevi - Haitians\nEphraim - Puerto Ricans\nManasseh - Cubans\nSimeon - Dominicans\nZebulon - Guatemala to Panama (Mayans)\nGad - Native American Indians\nReuben - Seminole Indians\nAsher - Columbia to Uruguay (Incas)\nIssachar - Mexicans (Aztecs)\nNaphtali - Argentina/Chile",
+  "count": 0
+ },
+ {
+  "number": 107,
+  "title": "Prove that we should live peaceably with all men.",
+  "refs": [
+   {
+    "book": "Romans",
+    "cv": "12:18",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 108,
+  "title": "Prove what our doctrine is.",
+  "refs": [
+   {
+    "book": "Proverbs",
+    "cv": "4:2",
+    "phrase": null
+   },
+   {
+    "book": "2 Timothy",
+    "cv": "3:16",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 109,
+  "title": "Prove who is a part of the crafty counsel.",
+  "refs": [
+   {
+    "book": "Psalms",
+    "cv": "83:1-8",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 110,
+  "title": "Prove what captivity Esther was in.",
+  "refs": [
+   {
+    "book": "Esther",
+    "cv": "1:2-3",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 111,
+  "title": "Prove that some of the northern kingdom dwelled in Jerusalem.",
+  "refs": [
+   {
+    "book": "1 Kings",
+    "cv": "12:17",
+    "phrase": null
+   },
+   {
+    "book": "2 Chronicles",
+    "cv": "30:11-12",
+    "phrase": null
+   },
+   {
+    "book": "Luke",
+    "cv": "2:36-38",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 3
+ },
+ {
+  "number": 112,
+  "title": "How many years did Israel rule as a nation?",
+  "refs": [],
+  "note": "No scripture needed.",
+  "answer": "80",
+  "count": 0
+ },
+ {
+  "number": 113,
+  "title": "What year did Titus and Vespasian ransack Israel?",
+  "refs": [],
+  "note": "No scripture needed.",
+  "answer": "70 AD",
+  "count": 0
+ },
+ {
+  "number": 114,
+  "title": "Prove what caused king Solomon to sin.",
+  "refs": [
+   {
+    "book": "Nehemiah",
+    "cv": "13:23-27",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 115,
+  "title": "How are we supposed to read the Bible to get understanding?",
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "28:9-10",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 116,
+  "title": "Prove that God only deals with the living.",
+  "refs": [
+   {
+    "book": "Mark",
+    "cv": "12:26-27",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 117,
+  "title": "Prove that Islam is garbage.",
+  "refs": [
+   {
+    "book": "Leviticus",
+    "cv": "26:1",
+    "phrase": null
+   },
+   {
+    "book": "Deuteronomy",
+    "cv": "28:64",
+    "phrase": null
+   },
+   {
+    "book": "Deuteronomy",
+    "cv": "32:17",
+    "phrase": null
+   },
+   {
+    "book": "Psalms",
+    "cv": "83:2-6",
+    "phrase": null
+   },
+   {
+    "book": "Jeremiah",
+    "cv": "2:27",
+    "phrase": null
+   },
+   {
+    "book": "Jeremiah",
+    "cv": "3:2",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 6
+ },
+ {
+  "number": 118,
+  "title": "Prove that God does have respect of persons.",
+  "refs": [
+   {
+    "book": "Exodus",
+    "cv": "2:25",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 119,
+  "title": "Prove that God does put a difference between the Israelites and the Egyptians.",
+  "refs": [
+   {
+    "book": "Exodus",
+    "cv": "11:7",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 120,
+  "title": "Prove that Paul was mistaken for an Egyptian.",
+  "refs": [
+   {
+    "book": "Acts",
+    "cv": "21:37-39",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 121,
+  "title": "Prove that Christmas comes from the other nations.",
+  "refs": [
+   {
+    "book": "Jeremiah",
+    "cv": "10:1-5",
+    "phrase": null
+   },
+   {
+    "book": "Revelation",
+    "cv": "11:10",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 122,
+  "title": "Prove how the northern kingdom came to America.",
+  "refs": [
+   {
+    "book": "2 Esdras",
+    "cv": "13:40-45",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 123,
+  "title": "What captivity was Ezekiel in?",
+  "refs": [],
+  "note": "No scripture needed.",
+  "answer": "Babylonian",
+  "count": 0
+ },
+ {
+  "number": 124,
+  "title": "Prove that the wages of sin is death.",
+  "refs": [
+   {
+    "book": "Romans",
+    "cv": "6:23",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 125,
+  "title": "Who is God's heritage?",
+  "refs": [
+   {
+    "book": "Joel",
+    "cv": "3:2",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 126,
+  "title": "Prove that we must have marriage papers.",
+  "refs": [
+   {
+    "book": "Tobit",
+    "cv": "7:13-14",
+    "phrase": null
+   },
+   {
+    "book": "Ecclesiasticus",
+    "cv": "42:7",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 127,
+  "title": "Prove that God honors marriage and not boyfriend and girlfriend.",
+  "refs": [
+   {
+    "book": "Hebrews",
+    "cv": "13:4",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 128,
+  "title": "Prove what repentance is.",
+  "refs": [
+   {
+    "book": "1 Kings",
+    "cv": "8:46-48",
+    "phrase": null
+   },
+   {
+    "book": "Psalms",
+    "cv": "19:7",
+    "phrase": null
+   },
+   {
+    "book": "Proverbs",
+    "cv": "28:13",
+    "phrase": null
+   },
+   {
+    "book": "Ezekiel",
+    "cv": "18:30-31",
+    "phrase": null
+   },
+   {
+    "book": "Matthew",
+    "cv": "18:3",
+    "phrase": null
+   },
+   {
+    "book": "Acts",
+    "cv": "3:19",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 6
+ },
+ {
+  "number": 129,
+  "title": "Prove that regeneration is in the Bible.",
+  "refs": [
+   {
+    "book": "Ecclesiastes",
+    "cv": "1:9",
+    "phrase": null
+   },
+   {
+    "book": "Ecclesiastes",
+    "cv": "6:10",
+    "phrase": null
+   },
+   {
+    "book": "2 Esdras",
+    "cv": "1:38-40",
+    "phrase": null
+   },
+   {
+    "book": "Matthew",
+    "cv": "19:28",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 4
+ },
+ {
+  "number": 130,
+  "title": "Prove that Israel would go into captivity on slave ships.",
+  "refs": [
+   {
+    "book": "Deuteronomy",
+    "cv": "28:68",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 131,
+  "title": "Prove that Israel would disconnect from their heritage.",
+  "refs": [
+   {
+    "book": "Jeremiah",
+    "cv": "17:4",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 132,
+  "title": "Prove that God does not hear sinners.",
+  "refs": [
+   {
+    "book": "Proverbs",
+    "cv": "28:9",
+    "phrase": null
+   },
+   {
+    "book": "John",
+    "cv": "9:31",
+    "phrase": null
+   },
+   {
+    "book": "1 Peter",
+    "cv": "3:12",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 3
+ },
+ {
+  "number": 133,
+  "title": "What book and chapter shows us how a nation should be ran?",
+  "refs": [
+   {
+    "book": "1 Timothy",
+    "cv": "5",
+    "phrase": null
+   },
+   {
+    "book": "Titus",
+    "cv": "2",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 134,
+  "title": "Prove who were the main people that rejected Christ.",
+  "refs": [
+   {
+    "book": "Mark",
+    "cv": "8:31",
+    "phrase": null
+   },
+   {
+    "book": "Luke",
+    "cv": "9:22",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 135,
+  "title": "Prove that the nations will go into slavery.",
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "14:1-2",
+    "phrase": null
+   },
+   {
+    "book": "Revelation",
+    "cv": "13:10",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 136,
+  "title": "Prove that the other nations would dwell in Israel.",
+  "refs": [
+   {
+    "book": "Luke",
+    "cv": "21:24",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 137,
+  "title": "Prove that God must deal with the southern kingdom first.",
+  "refs": [
+   {
+    "book": "Zechariah",
+    "cv": "12:7",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 138,
+  "title": "Prove what the table is.",
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "30:8",
+    "phrase": null
+   },
+   {
+    "book": "Habakkuk",
+    "cv": "2:2",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 139,
+  "title": "What two books and chapters can most of the high holy days be found?",
+  "refs": [
+   {
+    "book": "Leviticus",
+    "cv": "23",
+    "phrase": null
+   },
+   {
+    "book": "Deuteronomy",
+    "cv": "16",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 140,
+  "title": "Prove that we do not have a pure language.",
+  "refs": [
+   {
+    "book": "Zephaniah",
+    "cv": "3:9",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 141,
+  "title": "Prove that we are commanded to have wives and build a nation in our captivity.",
+  "refs": [
+   {
+    "book": "Jeremiah",
+    "cv": "29:4-6",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 142,
+  "title": "Prove what the actions of a false prophets are.",
+  "refs": [
+   {
+    "book": "Deuteronomy",
+    "cv": "13:1-5",
+    "phrase": null
+   },
+   {
+    "book": "Jeremiah",
+    "cv": "23:14",
+    "phrase": null
+   },
+   {
+    "book": "Ezekiel",
+    "cv": "22:26",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 3
+ },
+ {
+  "number": 143,
+  "title": "Prove that all the prophets of the Bible are Israelites.",
+  "refs": [
+   {
+    "book": "Amos",
+    "cv": "2:11",
+    "phrase": null
+   },
+   {
+    "book": "Amos",
+    "cv": "3:1, 7",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 144,
+  "title": "Prove how God will plead with the nations.",
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "66:16",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 145,
+  "title": "Prove that Christ will only justify the nation of Israel.",
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "45:25",
+    "phrase": null
+   },
+   {
+    "book": "Isaiah",
+    "cv": "53:8, 11",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 146,
+  "title": "Prove that we must communicate often with each other.",
+  "refs": [
+   {
+    "book": "Malachi",
+    "cv": "3:16",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 147,
+  "title": "Prove that a man can have long hair.",
+  "refs": [
+   {
+    "book": "1 Corinthians",
+    "cv": "11:14-16",
+    "phrase": null
+   },
+   {
+    "book": "2 Samuel",
+    "cv": "14:25-26",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 148,
+  "title": "Who was the first king of Israel?",
+  "refs": [],
+  "note": "No scripture needed.",
+  "answer": "King Saul",
+  "count": 0
+ },
+ {
+  "number": 149,
+  "title": "Prove how old Moses was when he left Egypt the first time.",
+  "refs": [
+   {
+    "book": "Acts",
+    "cv": "7:22-29",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 150,
+  "title": "Prove that we would get everything from our enemies.",
+  "refs": [
+   {
+    "book": "Deuteronomy",
+    "cv": "28:48",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 151,
+  "title": "What are the two main books and chapters to prove who the Israelites are?",
+  "refs": [
+   {
+    "book": "Leviticus",
+    "cv": "26",
+    "phrase": null
+   },
+   {
+    "book": "Deuteronomy",
+    "cv": "28",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 152,
+  "title": "Prove that we must teach our children the commandments.",
+  "refs": [
+   {
+    "book": "Deuteronomy",
+    "cv": "6:7",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 153,
+  "title": "Prove that God did not deal with mixed multitudes.",
+  "refs": [
+   {
+    "book": "Nehemiah",
+    "cv": "13:3",
+    "phrase": null
+   },
+   {
+    "book": "Nehemiah",
+    "cv": "13:23-27",
+    "phrase": null
+   },
+   {
+    "book": "Amos",
+    "cv": "3:1-2",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 3
+ },
+ {
+  "number": 154,
+  "title": "Prove that the seed comes from the man.",
+  "refs": [
+   {
+    "book": "Leviticus",
+    "cv": "15:16",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 155,
+  "title": "Prove that Abraham kept the laws.",
+  "refs": [
+   {
+    "book": "Genesis",
+    "cv": "26:5",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 156,
+  "title": "Prove where the first time color is mentioned in the Bible.",
+  "refs": [
+   {
+    "book": "Genesis",
+    "cv": "2:7",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 157,
+  "title": "Prove what a man is.",
+  "refs": [
+   {
+    "book": "1 Kings",
+    "cv": "2:2-3",
+    "phrase": null
+   },
+   {
+    "book": "1 Maccabees",
+    "cv": "2:64",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 158,
+  "title": "Prove that we must abide by the laws of the land.",
+  "refs": [
+   {
+    "book": "Romans",
+    "cv": "13:1-2",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 159,
+  "title": "Prove that we cannot void the law through our faith.",
+  "refs": [
+   {
+    "book": "Romans",
+    "cv": "3:31",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 160,
+  "title": "Prove that grace does not give us the license to sin.",
+  "refs": [
+   {
+    "book": "Romans",
+    "cv": "6:1-2",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 161,
+  "title": "What year did the white man fall out of power?",
+  "refs": [],
+  "note": "No scripture needed.",
+  "answer": "193 AD",
+  "count": 0
+ },
+ {
+  "number": 162,
+  "title": "What year did the northern kingdom come over to America?",
+  "refs": [],
+  "note": "No scripture needed.",
+  "answer": "538 BC",
+  "count": 0
+ },
+ {
+  "number": 163,
+  "title": "Prove what good is.",
+  "refs": [
+   {
+    "book": "Deuteronomy",
+    "cv": "6:17-18",
+    "phrase": null
+   },
+   {
+    "book": "Romans",
+    "cv": "7:12",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 164,
+  "title": "What makes us just in the eyes of God?",
+  "refs": [
+   {
+    "book": "Romans",
+    "cv": "2:13",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 165,
+  "title": "What does the word Renaissance mean?",
+  "refs": [],
+  "note": "No scripture needed.",
+  "answer": "Rebirth",
+  "count": 0
+ },
+ {
+  "number": 166,
+  "title": "What does the word Esau mean?",
+  "refs": [],
+  "note": "No scripture needed.",
+  "answer": "Wasted Away Is He",
+  "count": 0
+ },
+ {
+  "number": 167,
+  "title": "What does the word Christ mean?",
+  "refs": [],
+  "note": "No scripture needed.",
+  "answer": "Anointed",
+  "count": 0
+ },
+ {
+  "number": 168,
+  "title": "What is the New Testament translated from?",
+  "refs": [],
+  "note": "No scripture needed.",
+  "answer": "Greek",
+  "count": 0
+ },
+ {
+  "number": 169,
+  "title": "Prove what captivity we were in before the Roman captivity.",
+  "refs": [
+   {
+    "book": "1 Maccabees",
+    "cv": "8:17-18",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 170,
+  "title": "Prove who the last ruling kingdom is before the Israelites rule.",
+  "refs": [
+   {
+    "book": "2 Esdras",
+    "cv": "6:8-9",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 171,
+  "title": "Prove what the marriageable age is.",
+  "refs": [
+   {
+    "book": "Deuteronomy",
+    "cv": "24:5",
+    "phrase": null
+   },
+   {
+    "book": "Numbers",
+    "cv": "1:3",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 172,
+  "title": "Prove what the manner of Christ was.",
+  "refs": [
+   {
+    "book": "Luke",
+    "cv": "19:21",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 173,
+  "title": "Prove that God kills and makes alive.",
+  "refs": [
+   {
+    "book": "Deuteronomy",
+    "cv": "32:39",
+    "phrase": null
+   },
+   {
+    "book": "1 Samuel",
+    "cv": "2:6",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 174,
+  "title": "Prove that God is a man of color.",
+  "refs": [
+   {
+    "book": "Daniel",
+    "cv": "7:9",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 175,
+  "title": "Prove that we don't know the name of Christ.",
+  "refs": [
+   {
+    "book": "Psalms",
+    "cv": "138:2",
+    "phrase": null
+   },
+   {
+    "book": "Zephaniah",
+    "cv": "3:9",
+    "phrase": null
+   },
+   {
+    "book": "Revelation",
+    "cv": "19:12-13",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 3
+ },
+ {
+  "number": 176,
+  "title": "Prove that women must dress modestly.",
+  "refs": [
+   {
+    "book": "1 Timothy",
+    "cv": "2:9",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 177,
+  "title": "Prove that we must study the whole Bible.",
+  "refs": [
+   {
+    "book": "Joshua",
+    "cv": "1:8",
+    "phrase": null
+   },
+   {
+    "book": "Baruch",
+    "cv": "4:1",
+    "phrase": null
+   },
+   {
+    "book": "Romans",
+    "cv": "15:4",
+    "phrase": null
+   },
+   {
+    "book": "Hebrews",
+    "cv": "10:7",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 4
+ },
+ {
+  "number": 178,
+  "title": "Prove that we cannot work on the Sabbath.",
+  "refs": [
+   {
+    "book": "Exodus",
+    "cv": "20:8-11",
+    "phrase": null
+   },
+   {
+    "book": "Leviticus",
+    "cv": "23:3",
+    "phrase": null
+   },
+   {
+    "book": "Deuteronomy",
+    "cv": "5:12-14",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 3
+ },
+ {
+  "number": 179,
+  "title": "Prove that the moon does not dictate the Sabbath.",
+  "refs": [
+   {
+    "book": "Genesis",
+    "cv": "1:14-19",
+    "phrase": null
+   },
+   {
+    "book": "Genesis",
+    "cv": "2:2",
+    "phrase": null
+   },
+   {
+    "book": "2 Esdras",
+    "cv": "6:45",
+    "phrase": null
+   },
+   {
+    "book": "Matthew",
+    "cv": "28:1",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 4
+ },
+ {
+  "number": 180,
+  "title": "What nation does Herod come from?",
+  "refs": [],
+  "note": "No scripture needed.",
+  "answer": "Edom",
+  "count": 0
+ },
+ {
+  "number": 181,
+  "title": "Give the precept(s) for whosoever.",
+  "refs": [
+   {
+    "book": "Joel",
+    "cv": "2:32",
+    "phrase": null
+   },
+   {
+    "book": "Acts",
+    "cv": "2:21-22",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 182,
+  "title": "Prove that the whole world is Israel as a people.",
+  "refs": [
+   {
+    "book": "Exodus",
+    "cv": "39:10-14",
+    "phrase": null
+   },
+   {
+    "book": "Isaiah",
+    "cv": "45:17",
+    "phrase": null
+   },
+   {
+    "book": "Wisdom of Solomon",
+    "cv": "18:24",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 3
+ },
+ {
+  "number": 183,
+  "title": "Prove when labour pains were created.",
+  "refs": [
+   {
+    "book": "Genesis",
+    "cv": "3:16",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 184,
+  "title": "What is the will of God?",
+  "refs": [
+   {
+    "book": "Psalms",
+    "cv": "40:8",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 185,
+  "title": "Prove that we can judge.",
+  "refs": [
+   {
+    "book": "Leviticus",
+    "cv": "19:15",
+    "phrase": null
+   },
+   {
+    "book": "John",
+    "cv": "7:24",
+    "phrase": null
+   },
+   {
+    "book": "1 Corinthians",
+    "cv": "2:15",
+    "phrase": null
+   },
+   {
+    "book": "1 Corinthians",
+    "cv": "6:2-3",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 4
+ },
+ {
+  "number": 186,
+  "title": "Prove what sin is.",
+  "refs": [
+   {
+    "book": "1 John",
+    "cv": "3:4",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 187,
+  "title": "Prove that the house of Israel did not deal with the house of Judah.",
+  "refs": [
+   {
+    "book": "Isaiah",
+    "cv": "11:13",
+    "phrase": null
+   },
+   {
+    "book": "John",
+    "cv": "4:9",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 188,
+  "title": "Prove what tribe Christ came from.",
+  "refs": [
+   {
+    "book": "Hebrews",
+    "cv": "7:14",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 189,
+  "title": "Give the precept for the olive tree.",
+  "refs": [
+   {
+    "book": "Jeremiah",
+    "cv": "11:16-17",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 190,
+  "title": "Prove that the Sabbath was never done away with.",
+  "refs": [
+   {
+    "book": "Exodus",
+    "cv": "31:16-17",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 191,
+  "title": "Prove who the daughter of Babylon is.",
+  "refs": [
+   {
+    "book": "Psalms",
+    "cv": "137:7-8",
+    "phrase": null
+   },
+   {
+    "book": "Zechariah",
+    "cv": "2:6-7",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 2
+ },
+ {
+  "number": 192,
+  "title": "Prove that Christ and God are two different people.",
+  "refs": [
+   {
+    "book": "Matthew",
+    "cv": "17:4-5",
+    "phrase": null
+   },
+   {
+    "book": "John",
+    "cv": "12:49",
+    "phrase": null
+   },
+   {
+    "book": "1 Corinthians",
+    "cv": "11:3",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 3
+ },
+ {
+  "number": 193,
+  "title": "Prove the precept for eyes red with wine.",
+  "refs": [
+   {
+    "book": "Genesis",
+    "cv": "49:12",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 194,
+  "title": "Prove the importance of brotherhood.",
+  "refs": [
+   {
+    "book": "Ecclesiasticus",
+    "cv": "25:1",
+    "phrase": null
+   },
+   {
+    "book": "1 Corinthians",
+    "cv": "1:10",
+    "phrase": null
+   },
+   {
+    "book": "Ephesians",
+    "cv": "4:3",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 3
+ },
+ {
+  "number": 195,
+  "title": "Prove the importance of working.",
+  "refs": [
+   {
+    "book": "Ephesians",
+    "cv": "4:28",
+    "phrase": null
+   },
+   {
+    "book": "1 Thessalonians",
+    "cv": "4:11",
+    "phrase": null
+   },
+   {
+    "book": "2 Thessalonians",
+    "cv": "3:10",
+    "phrase": null
+   },
+   {
+    "book": "1 Timothy",
+    "cv": "5:8",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 4
+ },
+ {
+  "number": 196,
+  "title": "What is an infidel?",
+  "refs": [],
+  "note": "No scripture needed.",
+  "answer": "Non-believer",
+  "count": 0
+ },
+ {
+  "number": 197,
+  "title": "Prove that James only talked to the 12 tribes of Israel.",
+  "refs": [
+   {
+    "book": "James",
+    "cv": "1:1",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 198,
+  "title": "Prove that Israel will be in the land of the north.",
+  "refs": [
+   {
+    "book": "Jeremiah",
+    "cv": "16:14-15",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 199,
+  "title": "Prove what the motherland is.",
+  "refs": [
+   {
+    "book": "Galatians",
+    "cv": "4:26",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 1
+ },
+ {
+  "number": 200,
+  "title": "Prove that we must have order.",
+  "refs": [
+   {
+    "book": "Deuteronomy",
+    "cv": "1:14-15",
+    "phrase": null
+   },
+   {
+    "book": "1 Corinthians",
+    "cv": "14:40",
+    "phrase": null
+   },
+   {
+    "book": "Hebrews",
+    "cv": "13:17",
+    "phrase": null
+   },
+   {
+    "book": "1 Peter",
+    "cv": "5:5",
+    "phrase": null
+   }
+  ],
+  "note": null,
+  "answer": null,
+  "count": 4
+ }
+]

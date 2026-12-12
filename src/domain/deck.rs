@@ -41,6 +41,14 @@ impl Catalog {
                     corpus: Corpus::from_json(include_str!("../../data/precepts.json"))?,
                 },
                 Deck {
+                    id: "milk200",
+                    name: "200 Milk Questions",
+                    spoken: &["milk", "milk questions", "200 milk questions", "200 milk", "two hundred milk questions", "two hundred milk", "the milk questions"],
+                    description: "IUIC San Diego milk questions (v4)",
+                    form: PreceptForm::Question,
+                    corpus: Corpus::from_json(include_str!("../../data/milk200.json"))?,
+                },
+                Deck {
                     id: "q68",
                     name: "68 Precepts",
                     spoken: &["68", "68 precepts", "sixty eight", "sixty-eight", "68 questions", "questions"],
@@ -71,5 +79,9 @@ mod tests {
         assert_eq!(q.corpus.precepts.len(), 67);
         assert_eq!(q.corpus.precepts[0].number, Some(1));
         assert_eq!(c.get("basic-camp").unwrap().corpus.precepts.len(), 49);
+        let m = c.get("milk200").unwrap();
+        assert_eq!(m.corpus.precepts.len(), 200);
+        assert!(m.corpus.precepts.iter().all(|p| p.is_quizzable()));
+        assert_eq!(m.corpus.precepts[112].answer.as_deref(), Some("70 AD"));
     }
 }

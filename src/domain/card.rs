@@ -18,6 +18,8 @@ pub enum CardKind {
     PreceptRecall,
     /// Hear the scriptures, say which precept / question they answer.
     PreceptFromReferences,
+    /// Hear a question that needs no scripture, say the fact ("70 AD").
+    FactAnswer,
 }
 
 impl CardKind {
@@ -27,6 +29,7 @@ impl CardKind {
             CardKind::ReferenceToPhrase => "r2p",
             CardKind::PreceptRecall => "rec",
             CardKind::PreceptFromReferences => "q4r",
+            CardKind::FactAnswer => "fact",
         }
     }
     pub fn from_code(s: &str) -> Option<CardKind> {
@@ -35,13 +38,14 @@ impl CardKind {
             "r2p" => CardKind::ReferenceToPhrase,
             "rec" => CardKind::PreceptRecall,
             "q4r" => CardKind::PreceptFromReferences,
+            "fact" => CardKind::FactAnswer,
             _ => return None,
         })
     }
 }
 
 /// Deck ids known to the card codec (kept in step with `deck::Catalog`).
-pub const DECK_IDS: &[&str] = &["basic-camp", "q68"];
+pub const DECK_IDS: &[&str] = &["basic-camp", "q68", "milk200"];
 
 /// Identity of a card: deck + kind + precept + (reference index).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -72,8 +76,11 @@ pub fn cards_for(deck: &Deck) -> Vec<CardId> {
     let mut out = Vec::new();
     let id = deck.id;
     for p in &deck.corpus.precepts {
+        if p.answer.is_some() {
+            out.push(CardId { deck: id, kind: CardKind::FactAnswer, precept: p.idx, reference: 0 });
+        }
         if p.references.is_empty() {
-            continue; // nothing to quiz (e.g. 68 Precepts #46)
+            continue; // nothing (more) to quiz (e.g. 68 Precepts #46)
         }
         for (ri, r) in p.references.iter().enumerate() {
             if r.key_phrase.is_some() {
@@ -158,6 +165,19 @@ pub fn question<'a>(deck: &'a Deck, id: CardId) -> Option<Question<'a>> {
                 answer: p.references.iter().map(|r| r.label()).collect::<Vec<_>>().join(" · "),
             }
         }
+        CardKind::FactAnswer => {
+            let answer = p.answer.clone()?;
+            let first = answer.split_whitespace().next().unwrap_or("").chars().next().unwrap_or(' ');
+            Question {
+                id,
+                precept: p,
+                reference: None,
+                prompt: p.title.clone(),
+                spoken: topic.clone(),
+                hint: format!("No scripture needed. Starts with “{first}…”"),
+                answer,
+            }
+        }
         CardKind::PreceptFromReferences => {
             let labels: Vec<String> = p.references.iter().map(|r| r.label()).collect();
             let spoken_refs: Vec<String> = p.references.iter().map(|r| r.spoken()).collect();
@@ -210,6 +230,7 @@ impl Grade {
         let quick = match kind {
             CardKind::PreceptRecall => 45_000,
             CardKind::PreceptFromReferences => 15_000,
+            CardKind::FactAnswer => 8_000,
             _ => 9_000,
         };
         if score >= 0.95 && elapsed_ms > 0 && elapsed_ms < quick {

@@ -2,7 +2,7 @@
 //! answer, grading it, learning a new precept, and summarising progress
 //! against each deck's 4-week plan.
 
-use crate::domain::assessment::{assess_phrase, assess_recall, assess_reference, Assessment};
+use crate::domain::assessment::{assess_fact, assess_phrase, assess_recall, assess_reference, Assessment};
 use crate::domain::card::{cards_for, question, CardId, CardKind, Grade, Question, Schedule};
 use crate::domain::deck::{Catalog, Deck};
 use crate::domain::plan::{Phase, StudyPlan, DAILY_MINUTES, PLAN_DAYS};
@@ -134,11 +134,11 @@ impl StudyService {
     /// Unlock the precepts the plan says should be open by today.
     pub fn sync_unlocks(&self, deck: &Deck) -> Res<()> {
         let plan = self.plan(deck)?;
-        let sizes: Vec<usize> = deck.corpus.precepts.iter().map(|p| p.references.len()).collect();
+        let sizes: Vec<usize> = deck.corpus.precepts.iter().map(|p| p.weight()).collect();
         let n = plan.precepts_due(Self::today(), &sizes);
         let repo = self.repo();
         for (i, p) in deck.corpus.precepts.iter().enumerate().take(n) {
-            if !p.references.is_empty() {
+            if p.is_quizzable() {
                 repo.unlock(deck.id, i, Self::now()).map_err(e)?;
             }
         }
@@ -148,7 +148,7 @@ impl StudyService {
     pub fn unlock_next_early(&self, deck: &Deck) -> Res<Option<usize>> {
         let repo = self.repo();
         let open: Vec<usize> = repo.unlocked(deck.id).map_err(e)?.into_iter().map(|u| u.0).collect();
-        let next = deck.corpus.precepts.iter().position(|p| !p.references.is_empty() && !open.contains(&p.idx));
+        let next = deck.corpus.precepts.iter().position(|p| p.is_quizzable() && !open.contains(&p.idx));
         if let Some(i) = next {
             repo.unlock(deck.id, i, Self::now()).map_err(e)?;
         }
@@ -170,7 +170,7 @@ impl StudyService {
                     return Ok(NextStep::Learn(*p));
                 }
                 let open = self.repo().unlocked(deck.id).map_err(e)?.len();
-                let quizzable = deck.corpus.precepts.iter().filter(|p| !p.references.is_empty()).count();
+                let quizzable = deck.corpus.precepts.iter().filter(|p| p.is_quizzable()).count();
                 Ok(NextStep::Done { more_to_unlock: open < quizzable })
             }
             Mode::Practice | Mode::Exam => {
@@ -199,6 +199,7 @@ impl StudyService {
             CardKind::ReferenceToPhrase => assess_phrase(q.reference?.key_phrase.as_deref()?, transcript),
             CardKind::PreceptRecall => assess_recall(&q.precept.references, transcript),
             CardKind::PreceptFromReferences => assess_phrase(&q.precept.title, transcript),
+            CardKind::FactAnswer => assess_fact(&q.answer, transcript),
         })
     }
 
@@ -287,7 +288,7 @@ impl StudyService {
             cards_mastered,
             cards_total,
             learned,
-            quizzable: deck.corpus.precepts.iter().filter(|p| !p.references.is_empty()).count(),
+            quizzable: deck.corpus.precepts.iter().filter(|p| p.is_quizzable()).count(),
         })
     }
 }

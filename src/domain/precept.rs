@@ -65,9 +65,21 @@ pub struct Precept {
     pub expected_count: usize,
     pub note: Option<String>,
     pub references: Vec<ScriptureReference>,
+    /// A factual answer, for questions that need no scripture ("70 AD").
+    pub answer: Option<String>,
 }
 
 impl Precept {
+    /// Something to quiz: scriptures, or a factual answer.
+    pub fn is_quizzable(&self) -> bool {
+        !self.references.is_empty() || self.answer.is_some()
+    }
+
+    /// Weight in the study plan (a fact counts like one scripture).
+    pub fn weight(&self) -> usize {
+        self.references.len().max(usize::from(self.answer.is_some()))
+    }
+
     /// The precept as it should be spoken (no list number).
     pub fn spoken_title(&self) -> String {
         if self.title.chars().any(|c| c.is_lowercase()) {
@@ -119,6 +131,8 @@ struct RawPrecept {
     refs: Vec<RawRef>,
     note: Option<String>,
     number: Option<u32>,
+    #[serde(default)]
+    answer: Option<String>,
 }
 
 impl Corpus {
@@ -132,7 +146,7 @@ impl Corpus {
                 let locator = Locator::parse(&r.cv).ok_or_else(|| format!("bad locator {} {}", r.book, r.cv))?;
                 references.push(ScriptureReference { book, written_book: r.book, locator, key_phrase: r.phrase });
             }
-            precepts.push(Precept { idx, number: p.number, title: p.title, expected_count: p.count, note: p.note, references });
+            precepts.push(Precept { idx, number: p.number, answer: p.answer, title: p.title, expected_count: p.count, note: p.note, references });
         }
         Ok(Corpus { precepts })
     }

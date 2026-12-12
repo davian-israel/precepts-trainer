@@ -1,13 +1,14 @@
 # Precepts Trainer
 
-Voice-driven spaced repetition with two study sets, each learned in 4 weeks at 30 minutes a day:
+Voice-driven spaced repetition with three study sets, each learned in 4 weeks at 30 minutes a day:
 
 | Study set | Content | Questions asked |
 |---|---|---|
 | **Basic Camp Precepts v2.0** | 49 topics, 298 scriptures with key phrases | phrase → reference, reference → phrase, recite the whole topic |
 | **68 Precepts** | 67 questions (the source skips #66), 128 scriptures | question → all its scriptures, scriptures → which question |
+| **200 Milk Questions** (IUIC San Diego v4) | 200 questions, 341 scriptures, 13 “no scripture needed” facts | question → all its scriptures, scriptures → which question, question → fact (“70 AD”) |
 
-Choose a set under **Study sets** (or say "basic camp" / "68 precepts"). Each set keeps its own progress and its own 28-day plan; the 30-minute daily target counts across both. Works on phone and computer in the browser, and can be installed to the home screen.
+Choose a set under **Study sets** (or say "basic camp", "68 precepts" or "milk questions"). Each set keeps its own progress and its own 28-day plan; the 30-minute daily target counts across both. Works on phone and computer in the browser, and can be installed to the home screen.
 
 Built with **Rust** (axum, maud, SQLite) and **htmx 4.0.2** (self-hosted in `static/`).
 
@@ -44,7 +45,7 @@ Tap **Voice control** once when you open the app. Browsers require one tap befor
 
 | Where | Say |
 |---|---|
-| Anywhere | “home” · “study sets” · “basic camp” · “68 precepts” · “list” · “settings” · “start” · “practice” · “exam” · “status” · “help” · “pause” / “resume” · “faster” / “slower” · “voice off” |
+| Anywhere | “home” · “study sets” · “basic camp” · “68 precepts” · “milk questions” · “list” · “settings” · “start” · “practice” · “exam” · “status” · “help” · “pause” / “resume” · “faster” / “slower” · “voice off” |
 | Answering | the answer itself (it's checked when you stop talking) · “repeat” · “hint” · “skip” / “I don't know” · “done” |
 | After an answer | “good” / “next” (accept the suggested grade) · “again” · “hard” · “easy” · “repeat” (silence accepts the suggestion) |
 | Learning | “learn it now” · “listen” · “stop” · “quiz me” · “next precept” |
@@ -93,6 +94,7 @@ Speech recognition is done by the browser (on Chrome it goes through Google's se
 ```
 data/precepts.json      Basic Camp Precepts, parsed from the PDF
 data/precepts68.json    68 Precepts, parsed from the PDF (abbreviations expanded)
+data/milk200.json       200 Milk Questions v4, parsed from the PDF
 data/ontology.ttl       domain ontology (Canon, Book, Precept, ScriptureReference, Card, Schedule, Review, StudyPlan)
 src/domain/             pure logic: deck.rs (study sets), ontology.rs (books and spoken aliases), precept.rs, card.rs (SM-2),
                         plan.rs (28-day plan), assessment.rs (marks spoken answers)
@@ -109,6 +111,12 @@ static/app.js           speech synthesis + recognition, hands-free loop, timers
 - There is no #66 in the source, so the set has 67 entries.
 - #46 ("I can eat pork! …") lists only the objector's verses and no answer scriptures. It appears in the list but isn't quizzed.
 - "Estais 32:24" (#35) is read as **Ecclesiasticus 32:24** (about believing the Lord). "Es 43:1" (#51) is read as **Isaiah 43:1**. Both are noted on their entries.
+
+## Notes on the 200 Milk Questions PDF
+
+- The 13 questions marked "no scripture needed" (for example #113, 70 AD) are quizzed as fact answers. Spoken numbers such as "seventy A D" are accepted.
+- #106 (the twelve tribes) is quizzed as a fact answer: you say the list, and it's scored on how much of the list you got.
+- "1 Peters 1:1" (#17) is read as 1 Peter 1:1.
 
 ## Notes on the Basic Camp PDF
 

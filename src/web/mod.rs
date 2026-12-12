@@ -247,7 +247,7 @@ struct ElapsedForm {
 
 async fn learn_done(State(st): State<AppState>, Path(p): Path<usize>, Form(f): Form<ElapsedForm>) -> Result<Response, AppError> {
     let deck = st.study.current_deck();
-    if p >= deck.corpus.precepts.len() || deck.corpus.precepts[p].references.is_empty() {
+    if p >= deck.corpus.precepts.len() || !deck.corpus.precepts[p].is_quizzable() {
         return Ok(StatusCode::NOT_FOUND.into_response());
     }
     st.study.learn_done(deck, p, f.elapsed_ms)?;

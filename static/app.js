@@ -191,7 +191,8 @@
   // Commands that work everywhere. `strict` limits it to navigation that is
   // safe to take from inside an answer.
   function globalCommand(c, strict) {
-    const d = deckFor(c);
+    // inside an answer, only an explicit "switch to …" changes the study set
+    const d = (!strict || /^(study|switch to|switch|open|go to|change to|select)\s/.test(c)) ? deckFor(c) : null;
     if (d) { say(`${d.name}.`, () => post(`/decks/${d.id}`)); return true; }
     if (/^(go )?(home|today|dashboard|main menu|main page|go back home)$/.test(c)) { go("/"); return true; }
     if (/^(study sets?|sets|change (the )?(set|deck)|switch (set|deck)|choose (a )?(set|deck)|menu|decks?|the menu)$/.test(c)) { go("/decks"); return true; }

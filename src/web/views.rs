@@ -158,7 +158,7 @@ pub fn decks_page(decks: &[(&Deck, DeckSummary, Option<String>)], current: &Deck
             p.muted { "Each set has its own progress and its own 4-week plan. Your 30 minutes a day count across all sets." }
         }
         @for (d, s, started) in decks {
-            @let quizzable = d.corpus.precepts.iter().filter(|p| !p.references.is_empty()).count();
+            @let quizzable = d.corpus.precepts.iter().filter(|p| p.is_quizzable()).count();
             @let m = if s.cards_total == 0 { 0.0 } else { s.cards_mastered as f64 / s.cards_total as f64 };
             form.card.deck.(if d.id == current.id { "current" } else { "" }) method="post" action=(format!("/decks/{}", d.id)) {
                 h2 { (d.name) @if d.id == current.id { " " span.pill.ok { "Current" } } }
@@ -201,6 +201,7 @@ fn kind_label(kind: CardKind) -> &'static str {
         CardKind::ReferenceToPhrase => "Say the key phrase",
         CardKind::PreceptRecall => "Recite every scripture",
         CardKind::PreceptFromReferences => "Say the precept",
+        CardKind::FactAnswer => "Say the answer",
     }
 }
 
@@ -242,6 +243,7 @@ fn spoken_feedback(a: &Assessment, q: &Question) -> String {
     match q.id.kind {
         CardKind::PhraseToReference => format!("{lead} {}.", q.reference.map(|r| r.spoken()).unwrap_or_default()),
         CardKind::ReferenceToPhrase | CardKind::PreceptFromReferences => format!("{lead} {}", q.answer),
+        CardKind::FactAnswer => format!("{lead} The answer is: {}", q.answer.replace('\n', ". ")),
         CardKind::PreceptRecall => {
             let missed: Vec<String> = a.hits.iter().filter(|h| h.1 < 0.75).map(|h| h.0.replace(':', " ")).collect();
             if missed.is_empty() {
@@ -267,6 +269,9 @@ pub fn feedback(q: &Question, a: &Assessment, mode: Mode, transcript: &str, elap
                     CardKind::PhraseToReference => {
                         strong { (q.answer) }
                         @if let Some(p) = q.reference.and_then(|r| r.key_phrase.as_ref()) { p.muted { "“" (p) "”" } }
+                    }
+                    CardKind::FactAnswer => {
+                        @for line in q.answer.lines() { strong.fact { (line) } }
                     }
                     CardKind::ReferenceToPhrase | CardKind::PreceptFromReferences => {
                         p.words {
@@ -319,13 +324,21 @@ fn what(deck: &Deck) -> &'static str {
     }
 }
 
-pub fn learn_prompt(deck: &Deck, p: &Precept) -> Markup {
+fn size_words(p: &Precept) -> String {
     let n = p.references.len();
+    match (n, p.answer.is_some()) {
+        (0, true) => "No scripture needed".to_string(),
+        (1, _) => "1 scripture".to_string(),
+        (n, _) => format!("{n} scriptures"),
+    }
+}
+
+pub fn learn_prompt(deck: &Deck, p: &Precept) -> Markup {
     html! {
-        article.qcard data-speak=(format!("New {}: {} It has {} scripture{}. Say learn it now.", what(deck), sentence(&p.spoken_title()), n, if n == 1 { "" } else { "s" })) data-phase="learn" {
+        article.qcard data-speak=(format!("New {}: {} {}. Say learn it now.", what(deck), sentence(&p.spoken_title()), size_words(p))) data-phase="learn" {
             p.kicker { "New " (what(deck)) }
             h2 { (p.title_case()) }
-            p.muted { (n) " scriptures. Listen, repeat each one aloud, then start the quiz." }
+            p.muted { (size_words(p)) ". Listen, repeat aloud, then start the quiz." }
             a.btn.primary.big href=(format!("/learn/{}", p.idx)) data-voice="learn" { "Learn it now" }
         }
     }
@@ -360,7 +373,7 @@ pub fn learn_page(deck: &Deck, p: &Precept) -> Markup {
             p.kicker { (deck.name) " · " (what(deck)) " " (p.idx + 1) " of " (total) }
             h1 { (p.title_case()) }
             @if let Some(n) = &p.note { p.note { (n) } }
-            @if p.references.is_empty() {
+            @if !p.is_quizzable() {
                 p.muted { "This one has no answer scriptures in the source, so it isn't quizzed." }
             } @else {
                 p.muted { "Say or tap " strong { "Listen & repeat" } ": each scripture is read out, then there's a pause for you to say it back. Go through it twice, then say " strong { "quiz me" } "." }
@@ -369,6 +382,11 @@ pub fn learn_page(deck: &Deck, p: &Precept) -> Markup {
                     button #listen-stop .btn.ghost type="button" data-voice="stop" { "Stop" }
                 }
                 ol.refs #reflist {
+                    @if let Some(ans) = &p.answer {
+                        @for line in ans.lines() {
+                            li.fact data-say=(line.replace(" - ", ": ")) { strong { (line) } }
+                        }
+                    }
                     @for r in &p.references {
                         li data-say=(match &r.key_phrase { Some(ph) => format!("{}. {}", r.spoken(), ph), None => r.spoken() }) {
                             strong { (r.label()) }
@@ -406,6 +424,7 @@ pub fn precepts_page(deck: &Deck, progress: &[PreceptProgress]) -> Markup {
                 }
                 @if let Some(n) = &p.note { p.note { (n) } }
                 ol.refs {
+                    @if let Some(ans) = &p.answer { @for line in ans.lines() { li.fact { strong { (line) } } } }
                     @for r in &p.references {
                         li { strong { (r.label()) } @if let Some(ph) = &r.key_phrase { span { " — " (ph) } } }
                     }
@@ -439,7 +458,7 @@ pub fn settings_page(deck: &Deck, start: &str) -> Markup {
 
 pub fn voice_help() -> Markup {
     let rows: &[(&str, &str)] = &[
-        ("Anywhere", "“home” · “study sets” · “basic camp” · “68 precepts” · “list” · “settings” · “start” · “practice” · “exam” · “status” · “help” · “pause” / “resume” · “faster” / “slower” · “voice off”"),
+        ("Anywhere", "“home” · “study sets” · “basic camp” · “68 precepts” · “milk questions” · “list” · “settings” · “start” · “practice” · “exam” · “status” · “help” · “pause” / “resume” · “faster” / “slower” · “voice off”"),
         ("Answering", "just say the answer · “repeat” · “hint” · “skip” or “I don't know”"),
         ("After an answer", "“good” or “next” (accept the suggestion) · “again” · “hard” · “easy” · “repeat”"),
         ("Learning", "“learn it now” · “listen” · “stop” · “quiz me” · “next precept”"),

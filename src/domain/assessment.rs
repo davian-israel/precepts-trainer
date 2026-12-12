@@ -359,6 +359,20 @@ fn words(text: &str) -> Vec<String> {
         .collect()
 }
 
+/// Facts such as "70 AD", "King Saul" or "Wasted Away Is He": number words
+/// become digits and "A.D." / "B.C." are joined up before comparing.
+pub fn assess_fact(target: &str, transcript: &str) -> Assessment {
+    let fix = |s: &str| {
+        let l = s.to_lowercase().replace("a.d.", "ad").replace("b.c.", "bc").replace("anno domini", "ad").replace("before christ", "bc");
+        let l = l.replace(" a d", " ad").replace(" b c", " bc");
+        tokens_for_references(&l).join(" ")
+    };
+    // the twelve tribes list: compare word coverage over the whole list
+    let mut a = assess_phrase(&fix(target), &fix(transcript));
+    a.words = words(target).into_iter().zip(a.words.iter().map(|w| w.1)).collect();
+    a
+}
+
 pub fn assess_phrase(target: &str, transcript: &str) -> Assessment {
     let target_words = words(target);
     let heard: Vec<String> = words(transcript).iter().map(|w| canon_word(w)).collect();
@@ -422,6 +436,15 @@ mod tests {
         let p = &c.precepts[36];
         let a = assess_recall(&p.references, "Romans 12 2, first John 2 15, James 4 4 and first Thessalonians 5 22");
         assert_eq!(a.score, 1.0);
+    }
+
+    #[test]
+    fn facts_accept_spoken_numbers() {
+        assert_eq!(assess_fact("70 AD", "seventy A.D.").score, 1.0);
+        assert_eq!(assess_fact("538 BC", "five hundred thirty eight B C").score, 1.0);
+        assert_eq!(assess_fact("80", "eighty years").score, 1.0);
+        assert!(assess_fact("King Saul", "Saul").score >= 0.5);
+        assert_eq!(assess_fact("Edom", "Egypt").score, 0.0);
     }
 
     fn corpus() -> Corpus {
